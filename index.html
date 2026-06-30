@@ -1,0 +1,2555 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English 6e — Let's Practice! 🇬🇧</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800&display=swap');
+:root{--vocab:#FF6B6B;--vocab-light:#FFE5E5;--gram:#4ECDC4;--gram-light:#E0F7F5;--comp:#FFD93D;--comp-light:#FFF8DC;--expr:#6BCB77;--expr-light:#E5F7E7;--dark:#2D3142;--mid:#4F5D75;--light:#F7F7FA;--white:#FFFFFF;--radius:16px;--shadow:0 4px 20px rgba(45,49,66,0.10);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:var(--light);color:var(--dark);min-height:100vh;}
+header{background:var(--dark);color:white;padding:18px 24px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,0.18);}
+.logo{font-family:'Baloo 2',cursive;font-size:1.6rem;font-weight:800;}.logo span{color:#FFD93D;}
+.score-badge{margin-left:auto;background:#FFD93D;color:var(--dark);font-weight:800;padding:6px 16px;border-radius:50px;font-size:.95rem;display:flex;align-items:center;gap:6px;}
+nav{display:flex;gap:0;background:white;border-bottom:3px solid var(--light);overflow-x:auto;scrollbar-width:none;}
+nav::-webkit-scrollbar{display:none;}
+.nav-btn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 22px;border:none;background:none;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:700;font-size:.85rem;color:var(--mid);border-bottom:4px solid transparent;transition:all .2s;white-space:nowrap;flex-shrink:0;}
+.nav-btn .nav-icon{font-size:1.4rem;}
+.nav-btn:hover{background:var(--light);}
+.nav-btn.active[data-cat="vocab"]{color:var(--vocab);border-bottom-color:var(--vocab);}
+.nav-btn.active[data-cat="gram"]{color:var(--gram);border-bottom-color:var(--gram);}
+.nav-btn.active[data-cat="comp"]{color:#c9a500;border-bottom-color:var(--comp);}
+.nav-btn.active[data-cat="expr"]{color:var(--expr);border-bottom-color:var(--expr);}
+main{max-width:860px;margin:0 auto;padding:28px 16px 60px;}
+.cat-header{display:flex;align-items:center;gap:14px;margin-bottom:24px;}
+.cat-header-icon{font-size:2.4rem;}
+.cat-header h1{font-family:'Baloo 2',cursive;font-size:1.8rem;font-weight:800;}
+.cat-header p{color:var(--mid);font-size:.92rem;margin-top:2px;}
+.mode-toggle{display:flex;gap:8px;margin-bottom:22px;background:white;border-radius:50px;padding:5px;box-shadow:var(--shadow);width:fit-content;flex-wrap:wrap;}
+.mode-btn{padding:9px 20px;border-radius:50px;border:none;font-family:'Nunito',sans-serif;font-weight:800;font-size:.85rem;cursor:pointer;transition:all .2s;color:var(--mid);background:none;}
+.mode-btn.active{background:var(--vocab);color:white;}
+.level-selector{display:flex;gap:10px;margin-bottom:28px;flex-wrap:wrap;}
+.level-pill{padding:8px 20px;border-radius:50px;border:2px solid currentColor;background:none;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:700;font-size:.88rem;transition:all .18s;}
+.level-pill.active{color:white!important;}
+.level-pill[data-level="1"]{color:#4ECDC4;}
+.level-pill[data-level="1"].active{background:#4ECDC4;border-color:#4ECDC4;}
+.level-pill[data-level="2"]{color:#e6ac00;border-color:#FFD93D;}
+.level-pill[data-level="2"].active{background:#FFD93D;border-color:#FFD93D;color:#7a5f00!important;}
+.level-pill[data-level="3"]{color:#FF6B6B;}
+.level-pill[data-level="3"].active{background:#FF6B6B;border-color:#FF6B6B;}
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:28px;}
+.topic-card{background:white;border:2px solid var(--light);border-radius:var(--radius);padding:14px 12px;cursor:pointer;font-weight:700;font-size:.85rem;text-align:center;transition:all .18s;display:flex;flex-direction:column;align-items:center;gap:6px;}
+.topic-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);}
+.topic-card.selected{color:white!important;}
+.topic-icon{font-size:1.6rem;}
+.exercise-card{background:white;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);margin-bottom:20px;animation:slideIn .3s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.ex-label{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:50px;margin-bottom:16px;}
+.ex-question{font-size:1.1rem;font-weight:700;margin-bottom:20px;line-height:1.5;}
+.ex-context{background:var(--light);border-left:4px solid var(--mid);padding:12px 16px;border-radius:0 8px 8px 0;margin-bottom:16px;font-size:.95rem;line-height:1.6;color:var(--mid);}
+.mcq-options{display:flex;flex-direction:column;gap:10px;}
+.mcq-btn{background:var(--light);border:2px solid transparent;border-radius:12px;padding:13px 18px;cursor:pointer;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:600;text-align:left;transition:all .15s;display:flex;align-items:center;gap:12px;}
+.mcq-btn:hover:not(:disabled){border-color:var(--mid);background:white;}
+.mcq-btn.correct{background:#E5F7E7;border-color:#6BCB77;color:#2a7a30;}
+.mcq-btn.wrong{background:#FFE5E5;border-color:#FF6B6B;color:#c0392b;}
+.mcq-btn:disabled{cursor:default;}
+.mcq-letter{width:28px;height:28px;border-radius:50%;background:white;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;flex-shrink:0;}
+.match-container{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.match-col{display:flex;flex-direction:column;gap:8px;}
+.match-item{background:var(--light);border:2px solid transparent;border-radius:10px;padding:11px 14px;font-weight:700;font-size:.85rem;cursor:pointer;transition:all .15s;text-align:center;min-height:42px;display:flex;align-items:center;justify-content:center;}
+.match-item:hover{border-color:var(--mid);}
+.match-item.selected{border-color:#4ECDC4;background:var(--gram-light);}
+.match-item.matched{border-color:#6BCB77;background:var(--expr-light);color:#2a7a30;cursor:default;}
+.match-item.wrong-match{border-color:#FF6B6B;background:var(--vocab-light);}
+.order-container{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+.word-chip{background:var(--light);border:2px solid transparent;border-radius:8px;padding:8px 14px;font-weight:700;font-size:.9rem;cursor:pointer;transition:all .15s;user-select:none;}
+.word-chip:hover{border-color:var(--mid);background:white;}
+.word-chip.placed{opacity:.35;cursor:default;}
+.answer-slots{min-height:48px;background:var(--light);border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;border:2px dashed #ccc;}
+.slot-chip{background:white;border:2px solid var(--mid);border-radius:8px;padding:8px 14px;font-weight:700;font-size:.9rem;cursor:pointer;}
+.slot-chip:hover{border-color:#FF6B6B;}
+.text-input-area{width:100%;border:2px solid #ddd;border-radius:12px;padding:14px 16px;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:600;outline:none;transition:border-color .15s;}
+.text-input-area:focus{border-color:var(--mid);}
+.text-input-area.correct{border-color:#6BCB77;background:var(--expr-light);}
+.text-input-area.wrong{border-color:#FF6B6B;background:var(--vocab-light);}
+.word-bank{background:var(--light);border-radius:12px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+.bank-word{background:white;border:2px solid #ddd;border-radius:8px;padding:6px 14px;font-weight:700;font-size:.88rem;cursor:pointer;transition:all .15s;}
+.bank-word:hover{border-color:var(--mid);}
+.bank-word.chosen{border-color:#4ECDC4;background:var(--gram-light);}
+.feedback{margin-top:16px;padding:14px 18px;border-radius:12px;font-weight:700;font-size:.95rem;display:flex;align-items:flex-start;gap:10px;line-height:1.5;}
+.feedback.success{background:var(--expr-light);color:#2a7a30;border:2px solid #6BCB77;}
+.feedback.error{background:var(--vocab-light);color:#c0392b;border:2px solid #FF6B6B;}
+.feedback.info{background:var(--gram-light);color:#1a7a74;border:2px solid #4ECDC4;}
+.ai-feedback{background:linear-gradient(135deg,#f0f4ff,#e8f4fd);border:2px solid #b0c8f0;border-radius:12px;padding:16px;margin-top:14px;font-size:.93rem;line-height:1.6;color:var(--dark);}
+.ai-badge{display:inline-flex;align-items:center;gap:6px;background:var(--dark);color:#FFD93D;font-size:.72rem;font-weight:800;letter-spacing:.06em;padding:3px 10px;border-radius:50px;margin-bottom:8px;}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border:none;border-radius:12px;font-family:'Nunito',sans-serif;font-size:.95rem;font-weight:800;cursor:pointer;transition:all .18s;}
+.btn:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,0.15);}
+.btn-primary{background:var(--dark);color:white;}
+.btn-secondary{background:var(--light);color:var(--dark);}
+.long-text-area{width:100%;border:2px solid #ddd;border-radius:12px;padding:14px 16px;font-family:'Nunito',sans-serif;font-size:.95rem;font-weight:600;resize:vertical;min-height:120px;outline:none;transition:border-color .15s;line-height:1.6;}
+.long-text-area:focus{border-color:var(--mid);}
+.progress-bar{height:6px;background:var(--light);border-radius:3px;overflow:hidden;margin-bottom:20px;}
+.progress-fill{height:100%;border-radius:3px;transition:width .4s ease;}
+.spinner{width:20px;height:20px;border:3px solid rgba(255,255,255,0.3);border-top-color:white;border-radius:50%;animation:spin .7s linear infinite;display:inline-block;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hidden{display:none!important;}
+/* FLASHCARDS */
+.flashcard-arena{display:flex;flex-direction:column;align-items:center;gap:20px;padding:10px 0 30px;}
+.fc-progress-text{font-weight:700;color:var(--mid);font-size:.9rem;text-align:center;}
+.fc-scene{width:100%;max-width:460px;perspective:1000px;cursor:pointer;}
+.fc-inner{position:relative;width:100%;height:220px;transition:transform .55s cubic-bezier(.4,2,.4,.8);transform-style:preserve-3d;}
+.fc-inner.flipped{transform:rotateY(180deg);}
+.fc-face{position:absolute;inset:0;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 8px 32px rgba(45,49,66,0.14);gap:10px;}
+.fc-front{background:linear-gradient(135deg,#2D3142,#4F5D75);color:white;}
+.fc-back{background:linear-gradient(135deg,#FF6B6B,#FF9F43);color:white;transform:rotateY(180deg);}
+.fc-lang-badge{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.7;background:rgba(255,255,255,0.18);padding:3px 12px;border-radius:50px;}
+.fc-word{font-family:'Baloo 2',cursive;font-size:1.8rem;font-weight:800;text-align:center;line-height:1.2;}
+.fc-hint{font-size:.82rem;opacity:.7;}
+.fc-tap-hint{font-size:.78rem;color:var(--mid);animation:pulse 1.5s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.fc-btn-row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;transition:opacity .3s;}
+.fc-btn{display:flex;align-items:center;gap:8px;padding:12px 26px;border-radius:50px;border:none;font-family:'Nunito',sans-serif;font-weight:800;font-size:.92rem;cursor:pointer;transition:all .18s;}
+.fc-btn:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,0.15);}
+.fc-btn-ok{background:#6BCB77;color:white;}
+.fc-btn-ko{background:#FF6B6B;color:white;}
+.fc-btn-next{background:var(--dark);color:white;}
+.fc-result{background:white;border-radius:var(--radius);padding:28px;text-align:center;box-shadow:var(--shadow);max-width:480px;width:100%;animation:slideIn .3s ease;}
+.fc-result .big-emoji{font-size:3rem;margin-bottom:10px;}
+.fc-result h2{font-family:'Baloo 2',cursive;font-size:1.5rem;margin-bottom:8px;}
+.fc-result p{color:var(--mid);margin-bottom:14px;}
+.fc-score-bar{height:10px;background:var(--light);border-radius:5px;overflow:hidden;margin:12px 0 18px;}
+.fc-score-fill{height:100%;background:linear-gradient(90deg,#6BCB77,#00B894);border-radius:5px;transition:width .8s ease;}
+.fc-mistakes{background:var(--vocab-light);border-radius:12px;padding:14px;text-align:left;margin-bottom:18px;max-height:200px;overflow-y:auto;}
+.fc-mistakes h4{font-size:.85rem;color:#c0392b;margin-bottom:8px;}
+.fc-mistake-item{font-size:.85rem;font-weight:600;padding:3px 0;color:var(--dark);}
+.fc-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+.fc-filter-btn{padding:6px 14px;border-radius:50px;border:2px solid #ddd;background:white;font-family:'Nunito',sans-serif;font-weight:700;font-size:.8rem;cursor:pointer;transition:all .15s;}
+.fc-filter-btn.active{border-color:var(--vocab);background:var(--vocab);color:white;}
+.bg-vocab{background:var(--vocab);color:white;}
+.bg-gram{background:var(--gram);color:white;}
+.bg-comp{background:var(--comp);color:#7a5f00;}
+.bg-expr{background:var(--expr);color:white;}
+.c-vocab{color:var(--vocab);}
+.c-gram{color:var(--gram);}
+.c-comp{color:#c9a500;}
+.c-expr{color:var(--expr);}
+@media(max-width:600px){.match-container{grid-template-columns:1fr;}.topic-grid{grid-template-columns:repeat(2,1fr);}.exercise-card{padding:18px;}.fc-word{font-size:1.4rem;}}
+
+  /* ===== LESSONS ===== */
+  .lesson-card{background:white;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);margin-bottom:20px;}
+  .lesson-title{font-family:'Baloo 2',cursive;font-size:1.5rem;font-weight:800;color:var(--dark);margin-bottom:20px;padding-bottom:12px;border-bottom:3px solid var(--gram);}
+  .lesson-section{margin-bottom:22px;}
+  .lesson-heading{font-size:1rem;font-weight:800;color:var(--gram);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+  .lesson-content{font-size:.95rem;line-height:1.7;color:var(--dark);margin-bottom:8px;}
+  .lesson-highlight{background:linear-gradient(135deg,var(--gram-light),#f0fffe);border-left:4px solid var(--gram);border-radius:0 10px 10px 0;padding:12px 16px;font-size:.92rem;font-weight:600;line-height:1.7;white-space:pre-line;color:var(--dark);margin-bottom:8px;}
+  .lesson-examples{display:flex;flex-direction:column;gap:6px;margin-top:8px;}
+  .lesson-ex{background:var(--light);border-radius:8px;padding:8px 14px;font-size:.9rem;font-weight:700;color:var(--dark);}
+  .lesson-ex::before{content:'➜ ';color:var(--gram);}
+  .lesson-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.88rem;}
+  .lesson-table th{background:var(--gram);color:white;padding:8px 12px;text-align:left;font-weight:800;}
+  .lesson-table td{padding:8px 12px;border-bottom:1px solid var(--light);font-weight:600;}
+  .lesson-table tr:hover td{background:var(--gram-light);}
+  .gram-mode-toggle{display:flex;gap:8px;margin-bottom:20px;background:white;border-radius:50px;padding:5px;box-shadow:var(--shadow);width:fit-content;}
+  .gram-mode-btn{padding:9px 20px;border-radius:50px;border:none;font-family:'Nunito',sans-serif;font-weight:800;font-size:.85rem;cursor:pointer;transition:all .2s;color:var(--mid);background:none;}
+  .gram-mode-btn.active{background:var(--gram);color:white;}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">English <span>6e</span> 🇬🇧</div>
+  <div class="score-badge">⭐ <span id="totalScore">0</span> pts</div>
+  <button onclick="if(confirm('Remettre le score à zéro ?')) resetScore()" style="background:none;border:1px solid rgba(255,255,255,0.3);color:white;border-radius:8px;padding:4px 10px;cursor:pointer;font-size:.75rem;font-weight:700;margin-left:4px">🔄</button>
+</header>
+<nav>
+  <button class="nav-btn active" data-cat="vocab" onclick="showCat('vocab')"><span class="nav-icon">📚</span>Vocabulaire</button>
+  <button class="nav-btn" data-cat="gram" onclick="showCat('gram')"><span class="nav-icon">📝</span>Grammaire</button>
+  <button class="nav-btn" data-cat="comp" onclick="showCat('comp')"><span class="nav-icon">📖</span>Comprendre</button>
+  <button class="nav-btn" data-cat="expr" onclick="showCat('expr')"><span class="nav-icon">💬</span>S'exprimer</button>
+</nav>
+<main id="appMain"></main>
+<script>
+// ===== STATE =====
+var currentCat = 'vocab';
+var currentLevel = 1;
+var currentTopic = null;
+var vocabMode = 'exercises';
+var totalScore = 0;
+var fcState = { deck:[], current:0, flipped:false, correct:[], wrong:[], done:false };
+
+function loadScore() {
+  try { return parseInt(localStorage.getItem('english6e_score') || '0', 10); } catch(e) { return 0; }
+}
+function saveScore(s) {
+  try { localStorage.setItem('english6e_score', s); } catch(e) {}
+}
+function addScore(pts) {
+  totalScore += pts;
+  saveScore(totalScore);
+  document.getElementById('totalScore').textContent = totalScore;
+}
+function resetScore() {
+  totalScore = 0;
+  saveScore(0);
+  document.getElementById('totalScore').textContent = '0';
+}
+
+// ===== HELPERS =====
+function shuffle(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+function pickRandom(arr, n) { return shuffle(arr).slice(0, n); }
+
+// ===== TOPIC DEFINITIONS =====
+var VOCAB_TOPICS = [
+  {id:'salutations', icon:'👋', label:'Salutations', color:'#FF6B6B'},
+  {id:'presentation', icon:'🙋', label:'Se présenter', color:'#e17055'},
+  {id:'emotions', icon:'😊', label:'Émotions', color:'#FF9F43'},
+  {id:'couleurs', icon:'🎨', label:'Couleurs', color:'#A29BFE'},
+  {id:'nombres', icon:'🔢', label:'Nombres', color:'#6C5CE7'},
+  {id:'animaux', icon:'🐾', label:'Animaux', color:'#00B894'},
+  {id:'famille', icon:'👨‍👩‍👧', label:'La famille', color:'#E17055'},
+  {id:'nourriture', icon:'🍎', label:'Nourriture', color:'#FD79A8'},
+  {id:'ecole', icon:'🏫', label:'Fournitures & Matières', color:'#6C5CE7'},
+  {id:'lieuxecole', icon:'🏛️', label:'Lieux école', color:'#0984E3'},
+  {id:'corps', icon:'🤖', label:'Le corps', color:'#0984E3'},
+  {id:'physique', icon:'🪞', label:'Description physique', color:'#636e72'},
+  {id:'personnalite', icon:'💡', label:'Personnalité', color:'#e84393'},
+  {id:'vetements', icon:'👗', label:'Vêtements', color:'#00CEC9'},
+  {id:'hobbies', icon:'🎸', label:'Hobbies & Routine', color:'#FDCB6E'},
+  {id:'ville', icon:'🏙️', label:'La ville', color:'#74B9FF'},
+  {id:'maison', icon:'🏠', label:'La maison', color:'#a29bfe'},
+  {id:'meteo', icon:'🌤️', label:'Météo & Saisons', color:'#00cec9'},
+  {id:'pays', icon:'🌍', label:'Pays & Nationalités', color:'#55EFC4'},
+  {id:'fetes', icon:'🎃', label:'Fêtes (Halloween/Noël…)', color:'#e17055'},
+];
+
+var GRAM_TOPICS = [
+  {id:'be', icon:'✅', label:'Verbe BE', color:'#4ECDC4'},
+  {id:'have', icon:'🤝', label:'Verbe HAVE', color:'#26de81'},
+  {id:'presentsimple', icon:'🔄', label:'Present Simple', color:'#45aaf2'},
+  {id:'presentcontinuous', icon:'▶️', label:'Present Continuous', color:'#fd9644'},
+  {id:'can', icon:'💪', label:'CAN / CANNOT', color:'#a55eea'},
+  {id:'articles', icon:'📌', label:'Articles a / an', color:'#fc5c65'},
+  {id:'possessifs', icon:'🏷️', label:'Possessifs & Génitif', color:'#778ca3'},
+  {id:'pronoms', icon:'👤', label:'Pronoms sujets', color:'#2bcbba'},
+  {id:'gouts', icon:'❤️', label:'Verbes de goût', color:'#fc5c65'},
+];
+
+// ===== COMPLETE FLASHCARD BANK (all vocab from PDF) =====
+var FC = {
+  salutations: [
+    {fr:'Bonjour / Salut', en:'Hello / Hi'},
+    {fr:'Bonjour (le matin)', en:'Good morning'},
+    {fr:'Bonsoir', en:'Good afternoon / Good evening'},
+    {fr:'Bonne nuit', en:'Good night'},
+    {fr:'Au revoir', en:'Good bye / Bye / Bye bye'},
+    {fr:'À demain', en:'See you tomorrow'},
+    {fr:'À plus tard', en:'See you later'},
+    {fr:'On se voit + jour', en:'See you on... + day'},
+    {fr:'Passe un bon week-end', en:'Have a nice weekend'},
+  ],
+  presentation: [
+    {fr:'Quel est ton prénom ?', en:'What is your first name?'},
+    {fr:'Quel est ton nom ?', en:'What is your last name?'},
+    {fr:'Quel âge as-tu ?', en:'How old are you?'},
+    {fr:'Comment vas-tu ?', en:'How are you?'},
+    {fr:'Où habites-tu ?', en:'Where do you live?'},
+    {fr:'De quelle nationalité es-tu ?', en:'What is your nationality?'},
+    {fr:'Je m\'appelle...', en:'My name is...'},
+    {fr:'J\'ai 11 ans', en:'I am 11 years old'},
+  ],
+  emotions: [
+    {fr:'Heureux / Joyeux', en:'Happy / Joyful'},
+    {fr:'Triste', en:'Sad'},
+    {fr:'Fatigué', en:'Tired'},
+    {fr:'Effrayé / Anxieux / Nerveux', en:'Scared / Anxious / Nervous'},
+    {fr:'Énervé', en:'Angry'},
+    {fr:'Dégoûté', en:'Disgusted'},
+    {fr:'Jaloux', en:'Jealous'},
+    {fr:'Ennuyé', en:'Bored'},
+  ],
+  couleurs: [
+    {fr:'blanc', en:'white'},
+    {fr:'jaune', en:'yellow'},
+    {fr:'orange', en:'orange'},
+    {fr:'rouge', en:'red'},
+    {fr:'violet', en:'purple'},
+    {fr:'rose', en:'pink'},
+    {fr:'bleu', en:'blue'},
+    {fr:'vert', en:'green'},
+    {fr:'marron', en:'brown'},
+    {fr:'noir', en:'black'},
+    {fr:'gris', en:'grey'},
+    {fr:'clair', en:'light'},
+    {fr:'foncé', en:'dark'},
+  ],
+  nombres: [
+    {fr:'1', en:'one'}, {fr:'2', en:'two'}, {fr:'3', en:'three'}, {fr:'4', en:'four'}, {fr:'5', en:'five'},
+    {fr:'6', en:'six'}, {fr:'7', en:'seven'}, {fr:'8', en:'eight'}, {fr:'9', en:'nine'}, {fr:'10', en:'ten'},
+    {fr:'11', en:'eleven'}, {fr:'12', en:'twelve'}, {fr:'13', en:'thirteen'}, {fr:'14', en:'fourteen'}, {fr:'15', en:'fifteen'},
+    {fr:'16', en:'sixteen'}, {fr:'17', en:'seventeen'}, {fr:'18', en:'eighteen'}, {fr:'19', en:'nineteen'}, {fr:'20', en:'twenty'},
+    {fr:'30', en:'thirty'}, {fr:'40', en:'forty'}, {fr:'50', en:'fifty'}, {fr:'60', en:'sixty'}, {fr:'70', en:'seventy'},
+    {fr:'80', en:'eighty'}, {fr:'90', en:'ninety'}, {fr:'100', en:'one hundred'},
+  ],
+  animaux: [
+    {fr:'un chat', en:'a cat'},
+    {fr:'un chien', en:'a dog'},
+    {fr:'un poisson', en:'a fish'},
+    {fr:'une girafe', en:'a giraffe'},
+    {fr:'un éléphant', en:'an elephant'},
+    {fr:'une grenouille', en:'a frog'},
+    {fr:'une baleine', en:'a whale'},
+    {fr:'un lion', en:'a lion'},
+    {fr:'un hibou', en:'an owl'},
+    {fr:'un serpent', en:'a snake'},
+  ],
+  famille: [
+    {fr:'une mère', en:'a mother'},
+    {fr:'un père', en:'a father'},
+    {fr:'une grand-mère', en:'a grandmother'},
+    {fr:'un grand-père', en:'a grandfather'},
+    {fr:'une fille', en:'a daughter'},
+    {fr:'un fils', en:'a son'},
+    {fr:'une soeur', en:'a sister'},
+    {fr:'un frère', en:'a brother'},
+    {fr:'une tante', en:'an aunt'},
+    {fr:'un oncle', en:'an uncle'},
+    {fr:'un(e) cousin(e)', en:'a cousin'},
+    {fr:'une nièce', en:'a niece'},
+    {fr:'un neveu', en:'a nephew'},
+    {fr:'un mari', en:'a husband'},
+    {fr:'une femme', en:'a wife'},
+    {fr:'un enfant', en:'a child'},
+    {fr:'des enfants', en:'children'},
+    {fr:'des jumeaux', en:'twins'},
+    {fr:'un animal de compagnie', en:'a pet'},
+  ],
+  nourriture: [
+    {fr:'le petit déjeuner', en:'breakfast'},
+    {fr:'le déjeuner', en:'lunch / a packed lunch'},
+    {fr:'le dîner', en:'dinner'},
+    {fr:'un repas', en:'a meal'},
+    {fr:'un dessert / une collation', en:'a dessert / a snack'},
+    {fr:'une boisson', en:'a drink'},
+    {fr:'du fromage', en:'cheese'},
+    {fr:'un yaourt', en:'a yogurt'},
+    {fr:'du poulet', en:'chicken'},
+    {fr:'du jambon', en:'ham'},
+    {fr:'du poisson', en:'fish'},
+    {fr:'du thon', en:'tuna'},
+    {fr:'des pâtes', en:'pasta'},
+    {fr:'du riz', en:'rice'},
+    {fr:'un oeuf', en:'an egg'},
+    {fr:'une bouteille d\'eau', en:'a bottle of water'},
+    {fr:'du pain', en:'bread'},
+    {fr:'un sandwich', en:'a sandwich'},
+    {fr:'une banane', en:'a banana'},
+    {fr:'une poire', en:'a pear'},
+    {fr:'une pomme', en:'an apple'},
+    {fr:'une orange', en:'an orange'},
+    {fr:'une fraise', en:'a strawberry'},
+    {fr:'du raisin', en:'grapes'},
+    {fr:'des cerises', en:'cherries'},
+    {fr:'une tomate', en:'a tomato'},
+    {fr:'une carotte', en:'a carrot'},
+    {fr:'un concombre', en:'a cucumber'},
+    {fr:'de la salade', en:'salad / lettuce'},
+    {fr:'un jus d\'orange', en:'an orange juice'},
+    {fr:'des chips', en:'crisps'},
+    {fr:'un muffin', en:'a muffin'},
+    {fr:'des gâteaux', en:'biscuits'},
+    {fr:'une barre de chocolat', en:'a chocolate bar'},
+  ],
+  ecole: [
+    {fr:'une trousse', en:'a pencil case'},
+    {fr:'un crayon de bois', en:'a pencil'},
+    {fr:'un stylo', en:'a pen'},
+    {fr:'des crayons de couleur', en:'colouring pencils'},
+    {fr:'un tableau blanc', en:'a whiteboard'},
+    {fr:'un tableau noir', en:'a blackboard'},
+    {fr:'une gomme', en:'a rubber / an eraser'},
+    {fr:'un taille-crayon', en:'a pencil sharpener'},
+    {fr:'un sac à dos', en:'a backpack / bag'},
+    {fr:'un carnet à dessin', en:'a sketchbook'},
+    {fr:'une calculatrice', en:'a calculator'},
+    {fr:'un dictionnaire', en:'a dictionary'},
+    {fr:'un classeur à anneaux', en:'a (ring) binder'},
+    {fr:'une paire de ciseaux', en:'a pair of scissors'},
+    {fr:'une colle', en:'a glue stick'},
+    {fr:'une règle', en:'a ruler'},
+    {fr:'un compas', en:'a compass'},
+    {fr:'un rapporteur', en:'a protractor'},
+    {fr:'un cahier', en:'a notebook'},
+    {fr:'un dossier', en:'a file'},
+    {fr:'des écouteurs', en:'earphones'},
+    {fr:'un ordinateur', en:'a computer'},
+    {fr:'une clé USB', en:'a USB memory stick'},
+    {fr:'un agenda', en:'a diary'},
+    {fr:'un emploi du temps', en:'a timetable'},
+    {fr:'les mathématiques', en:'Mathematics'},
+    {fr:'l\'histoire / la géographie', en:'History / Geography'},
+    {fr:'les sciences', en:'Science'},
+    {fr:'l\'anglais / le français', en:'English / French'},
+    {fr:'l\'art', en:'Art'},
+    {fr:'le théâtre', en:'Drama'},
+    {fr:'la musique', en:'Music'},
+    {fr:'l\'E.P.S.', en:'P.E. (Physical Education)'},
+    {fr:'la culture chrétienne', en:'R.E. (Religion)'},
+  ],
+  lieuxecole: [
+    {fr:'la salle de classe', en:'the classroom'},
+    {fr:'la bibliothèque', en:'the library'},
+    {fr:'la cour de récréation', en:'the playground'},
+    {fr:'le laboratoire de science', en:'the science lab'},
+    {fr:'le bureau du directeur', en:'the head\'s office'},
+    {fr:'le réfectoire', en:'the dining hall'},
+    {fr:'la salle de théâtre', en:'the drama hall'},
+    {fr:'le terrain de sport', en:'the sports pitch'},
+    {fr:'la salle informatique', en:'the ICT room'},
+    {fr:'la salle des professeurs', en:'the staffroom'},
+    {fr:'le collège', en:'middle school'},
+    {fr:'le lycée', en:'high school'},
+  ],
+  corps: [
+    {fr:'un oeil', en:'an eye'},
+    {fr:'deux yeux', en:'two eyes'},
+    {fr:'un nez', en:'a nose'},
+    {fr:'une oreille', en:'an ear'},
+    {fr:'une bouche', en:'a mouth'},
+    {fr:'une dent', en:'a tooth'},
+    {fr:'deux dents', en:'two teeth'},
+    {fr:'le visage', en:'the face'},
+    {fr:'un bras', en:'an arm'},
+    {fr:'un coude', en:'an elbow'},
+    {fr:'une main', en:'a hand'},
+    {fr:'une épaule', en:'a shoulder'},
+    {fr:'un ventre / estomac', en:'a stomach'},
+    {fr:'un genou', en:'a knee'},
+    {fr:'une jambe', en:'a leg'},
+    {fr:'un pied', en:'a foot'},
+    {fr:'deux pieds', en:'two feet'},
+    {fr:'un pouce', en:'a thumb'},
+    {fr:'le corps', en:'the body'},
+  ],
+  physique: [
+    {fr:'rond', en:'round'},
+    {fr:'ovale', en:'oval'},
+    {fr:'carré', en:'square'},
+    {fr:'long', en:'long'},
+    {fr:'court', en:'short'},
+    {fr:'chauve', en:'bald'},
+    {fr:'lisse', en:'straight'},
+    {fr:'bouclé', en:'curly'},
+    {fr:'ondulé', en:'wavy'},
+    {fr:'foncé', en:'dark'},
+    {fr:'blond', en:'blond'},
+    {fr:'roux', en:'ginger'},
+    {fr:'des lunettes', en:'glasses'},
+    {fr:'une moustache', en:'a moustache'},
+    {fr:'des taches de rousseur', en:'freckles'},
+    {fr:'grand', en:'tall'},
+    {fr:'plutôt petit', en:'quite short'},
+    {fr:'petit', en:'small'},
+    {fr:'mince / fin', en:'thin / slim'},
+    {fr:'potelé', en:'chubby'},
+    {fr:'gros', en:'fat'},
+    {fr:'fort', en:'strong'},
+    {fr:'la peau', en:'the skin'},
+  ],
+  personnalite: [
+    {fr:'drôle', en:'funny'},
+    {fr:'gentil / sympa', en:'kind / nice'},
+    {fr:'aimant', en:'loving'},
+    {fr:'protecteur', en:'protective'},
+    {fr:'indépendant', en:'independent'},
+    {fr:'confiant', en:'confident'},
+    {fr:'courageux', en:'brave / courageous'},
+    {fr:'intelligent', en:'smart'},
+    {fr:'sérieux', en:'serious'},
+    {fr:'loyal', en:'loyal'},
+    {fr:'timide', en:'shy'},
+    {fr:'amical', en:'friendly'},
+    {fr:'sociable', en:'outgoing'},
+    {fr:'excentrique', en:'eccentric'},
+  ],
+  vetements: [
+    {fr:'une chemise', en:'a shirt'},
+    {fr:'un pantalon', en:'a pair of trousers'},
+    {fr:'une jupe', en:'a skirt'},
+    {fr:'un pull', en:'a jumper'},
+    {fr:'une cravate', en:'a tie'},
+    {fr:'des chaussettes', en:'socks'},
+    {fr:'des chaussures', en:'shoes'},
+    {fr:'des bijoux', en:'jewellery'},
+  ],
+  hobbies: [
+    {fr:'jouer la comédie', en:'to act'},
+    {fr:'cuisiner', en:'to cook'},
+    {fr:'faire du vélo', en:'to ride a bike'},
+    {fr:'danser', en:'to dance'},
+    {fr:'chanter', en:'to sing'},
+    {fr:'jouer au basketball / foot', en:'to play basketball / football'},
+    {fr:'dessiner', en:'to draw'},
+    {fr:'jardiner', en:'to garden'},
+    {fr:'faire du shopping', en:'to go shopping'},
+    {fr:'peindre', en:'to paint'},
+    {fr:'jouer au tennis', en:'to play tennis'},
+    {fr:'jouer de la batterie', en:'to play the drums'},
+    {fr:'jouer de la guitare', en:'to play the guitar'},
+    {fr:'réparer des objets', en:'to repair objects'},
+    {fr:'lire', en:'to read'},
+    {fr:'écouter de la musique', en:'to listen to music'},
+    {fr:'aller au cinéma', en:'to go to the cinema'},
+    {fr:'jouer du violon', en:'to play the violin'},
+    {fr:'jouer du piano', en:'to play the piano'},
+    {fr:'jouer de la flûte', en:'to play the flute'},
+    {fr:'jouer aux cartes', en:'to play cards'},
+    {fr:'jouer aux jeux vidéo', en:'to play video games'},
+    {fr:'faire du cheval', en:'to ride a horse'},
+    {fr:'nager', en:'to swim'},
+    {fr:'prendre des photos', en:'to take photos'},
+    {fr:'marcher', en:'to walk'},
+    {fr:'regarder la télé', en:'to watch TV'},
+    {fr:'prendre un bain', en:'to have a bath'},
+    {fr:'se brosser les cheveux', en:'to brush your hair'},
+    {fr:'manger', en:'to eat'},
+    {fr:'faire de la pâtisserie', en:'to bake'},
+    {fr:'aller au lit', en:'to go to bed'},
+    {fr:'dormir', en:'to sleep'},
+    {fr:'se lever', en:'to wake up'},
+    {fr:'s\'habiller', en:'to get dressed'},
+    {fr:'appeler', en:'to call'},
+    {fr:'boire', en:'to drink'},
+    {fr:'écrire', en:'to write'},
+  ],
+  ville: [
+    {fr:'une route', en:'a road'},
+    {fr:'une rue', en:'a street'},
+    {fr:'un rond-point', en:'a roundabout'},
+    {fr:'un passage piéton', en:'a pedestrian crossing'},
+    {fr:'des feux de signalisation', en:'traffic lights'},
+    {fr:'un parc', en:'a park'},
+    {fr:'une école', en:'a school'},
+    {fr:'un supermarché', en:'a supermarket'},
+    {fr:'un théâtre', en:'a theatre'},
+    {fr:'un cinéma', en:'a cinema'},
+    {fr:'une place', en:'a square'},
+    {fr:'une bibliothèque', en:'a library'},
+    {fr:'une librairie', en:'a bookshop'},
+    {fr:'une boulangerie', en:'a bakery'},
+    {fr:'un musée', en:'a museum'},
+    {fr:'un coiffeur', en:'a hairdresser'},
+    {fr:'une banque', en:'a bank'},
+    {fr:'un fleuriste', en:'a florist'},
+    {fr:'un bâtiment', en:'a building'},
+    {fr:'un pont', en:'a bridge'},
+    {fr:'un palace', en:'a palace'},
+    {fr:'une cathédrale', en:'a cathedral'},
+    {fr:'tout droit', en:'go straight'},
+    {fr:'tourner à gauche', en:'turn left'},
+    {fr:'tourner à droite', en:'turn right'},
+    {fr:'traverser la rue', en:'cross the street'},
+    {fr:'au coin de...', en:'at the corner of...'},
+    {fr:'prendre la première à droite', en:'take the first right'},
+    {fr:'passer devant...', en:'go past...'},
+    {fr:'faire demi-tour', en:'make a U-turn'},
+    {fr:'un vélo', en:'a bike'},
+    {fr:'une voiture', en:'a car'},
+    {fr:'un taxi', en:'a cab'},
+    {fr:'le métro', en:'the underground'},
+    {fr:'un ferry', en:'a ferry'},
+    {fr:'un bus à étage', en:'a double-decker bus'},
+  ],
+  maison: [
+    {fr:'les escaliers', en:'the stairs'},
+    {fr:'le grenier', en:'the attic'},
+    {fr:'le balcon', en:'the balcony'},
+    {fr:'les toilettes', en:'the toilet'},
+    {fr:'le couloir', en:'the corridor'},
+    {fr:'la chambre', en:'the bedroom'},
+    {fr:'la salle de bain', en:'the bathroom'},
+    {fr:'la cuisine', en:'the kitchen'},
+    {fr:'le salon', en:'the living room'},
+    {fr:'la salle à manger', en:'the dining room'},
+    {fr:'le bureau', en:'the office'},
+    {fr:'le hall d\'entrée', en:'the hall'},
+    {fr:'le garage', en:'the garage'},
+    {fr:'le sous-sol', en:'the basement'},
+    {fr:'la cave', en:'the cellar'},
+    {fr:'à l\'étage', en:'upstairs'},
+    {fr:'au rez-de-chaussée', en:'downstairs'},
+  ],
+  meteo: [
+    {fr:'Quel temps fait-il ?', en:'What is the weather like today?'},
+    {fr:'Il fait soleil', en:'It is sunny'},
+    {fr:'Il pleut', en:'It is rainy'},
+    {fr:'Il y a de l\'orage', en:'It is stormy'},
+    {fr:'Il neige', en:'It is snowy'},
+    {fr:'Il y a du brouillard', en:'It is foggy'},
+    {fr:'Il y a des nuages', en:'It is cloudy'},
+    {fr:'Il y a du vent', en:'It is windy'},
+    {fr:'Il y a des nuages épars', en:'It is partly cloudy'},
+    {fr:'Il grêle', en:'It is hailing'},
+    {fr:'Il y a un arc-en-ciel', en:'a rainbow'},
+    {fr:'glacial', en:'freezing'},
+    {fr:'froid', en:'cold'},
+    {fr:'frais', en:'cool'},
+    {fr:'chaud', en:'warm'},
+    {fr:'très chaud', en:'hot / very hot'},
+    {fr:'le lundi', en:'Monday'},
+    {fr:'le mardi', en:'Tuesday'},
+    {fr:'le mercredi', en:'Wednesday'},
+    {fr:'le jeudi', en:'Thursday'},
+    {fr:'le vendredi', en:'Friday'},
+    {fr:'le samedi', en:'Saturday'},
+    {fr:'le dimanche', en:'Sunday'},
+    {fr:'janvier', en:'January'},
+    {fr:'février', en:'February'},
+    {fr:'mars', en:'March'},
+    {fr:'avril', en:'April'},
+    {fr:'mai', en:'May'},
+    {fr:'juin', en:'June'},
+    {fr:'juillet', en:'July'},
+    {fr:'août', en:'August'},
+    {fr:'septembre', en:'September'},
+    {fr:'octobre', en:'October'},
+    {fr:'novembre', en:'November'},
+    {fr:'décembre', en:'December'},
+    {fr:'l\'hiver', en:'winter'},
+    {fr:'le printemps', en:'spring'},
+    {fr:'l\'été', en:'summer'},
+    {fr:'l\'automne', en:'autumn'},
+  ],
+  pays: [
+    {fr:'l\'Australie / australien', en:'Australia / Australian'},
+    {fr:'le Brésil / brésilien', en:'Brazil / Brazilian'},
+    {fr:'le Canada / canadien', en:'Canada / Canadian'},
+    {fr:'la Chine / chinois', en:'China / Chinese'},
+    {fr:'l\'Égypte / égyptien', en:'Egypt / Egyptian'},
+    {fr:'la France / français', en:'France / French'},
+    {fr:'l\'Allemagne / allemand', en:'Germany / German'},
+    {fr:'la Grèce / grec', en:'Greece / Greek'},
+    {fr:'l\'Inde / indien', en:'India / Indian'},
+    {fr:'l\'Irlande / irlandais', en:'Ireland / Irish'},
+    {fr:'l\'Italie / italien', en:'Italy / Italian'},
+    {fr:'le Japon / japonais', en:'Japan / Japanese'},
+    {fr:'le Mexique / mexicain', en:'Mexico / Mexican'},
+    {fr:'le Nigéria / nigérian', en:'Nigeria / Nigerian'},
+    {fr:'la Russie / russe', en:'Russia / Russian'},
+    {fr:'la Corée du Sud / coréen', en:'South Korea / South Korean'},
+    {fr:'l\'Espagne / espagnol', en:'Spain / Spanish'},
+    {fr:'la Suède / suédois', en:'Sweden / Swedish'},
+    {fr:'le Royaume-Uni / britannique', en:'United Kingdom / British'},
+    {fr:'les États-Unis / américain', en:'United States / American'},
+  ],
+  fetes: [
+    {fr:'une citrouille', en:'a pumpkin'},
+    {fr:'une momie', en:'a mummy'},
+    {fr:'un squelette', en:'a skeleton'},
+    {fr:'une araignée', en:'a spider'},
+    {fr:'une friandise', en:'a treat'},
+    {fr:'un vampire', en:'a vampire'},
+    {fr:'un loup-garou', en:'a werewolf'},
+    {fr:'une sorcière', en:'a witch'},
+    {fr:'une chauve-souris', en:'a bat'},
+    {fr:'un chat noir', en:'a black cat'},
+    {fr:'un balai', en:'a broomstick'},
+    {fr:'un chaudron', en:'a cauldron'},
+    {fr:'un fantôme', en:'a ghost'},
+    {fr:'une citrouille d\'Halloween', en:'a Jack-o-lantern'},
+    {fr:'un monstre', en:'a monster'},
+    {fr:'un sapin de Noël', en:'a Christmas tree'},
+    {fr:'un cadeau', en:'a gift'},
+    {fr:'le Père Noël', en:'Santa Claus'},
+    {fr:'un traîneau', en:'a sleigh'},
+    {fr:'un renne', en:'a reindeer'},
+    {fr:'une chaussette de Noël', en:'a stocking'},
+    {fr:'une décoration', en:'an ornament'},
+    {fr:'un bonhomme de neige', en:'a snowman'},
+    {fr:'une bougie', en:'a candle'},
+    {fr:'une cheminée', en:'a chimney'},
+    {fr:'une étoile', en:'a star'},
+    {fr:'un ange', en:'an angel'},
+  ],
+};
+
+// ===== GRAMMAR LESSONS (from PDF) =====
+var LESSONS = {
+
+  be: {
+    title: "Le verbe BE (être) au présent",
+    sections: [
+      {
+        heading: "À quoi ça sert ?",
+        content: "Le verbe BE sert à dire qui on est, comment on est, d'où on vient.",
+        examples: ["I am French.", "She is happy.", "They are students."]
+      },
+      {
+        heading: "Forme affirmative ✅",
+        table: {
+          headers: ["Pronom", "Forme"],
+          rows: [
+            ["I", "am"],
+            ["You", "are"],
+            ["He / She / It", "is"],
+            ["We", "are"],
+            ["You", "are"],
+            ["They", "are"]
+          ]
+        }
+      },
+      {
+        heading: "Forme négative ❌",
+        content: "À la forme négative, on ajoute <b>NOT</b> après BE.",
+        table: {
+          headers: ["Affirmative", "Négative"],
+          rows: [
+            ["I am", "I am not"],
+            ["You are", "You are not"],
+            ["He / She / It is", "He / She / It is not"],
+            ["We are", "We are not"],
+            ["They are", "They are not"]
+          ]
+        }
+      },
+      {
+        heading: "Forme interrogative ❓",
+        content: "À la forme interrogative, on <b>inverse</b> le sujet et BE.",
+        table: {
+          headers: ["Question", "Exemple"],
+          rows: [
+            ["Am I ?", "Am I late?"],
+            ["Are you ?", "Are you happy?"],
+            ["Is he / she / it ?", "Is she British?"],
+            ["Are we ?", "Are we ready?"],
+            ["Are they ?", "Are they tired?"]
+          ]
+        }
+      },
+      {
+        heading: "Astuce 💡",
+        highlight: "IT permet de désigner quelque chose d'inanimé. Un pronom sert à ne pas répéter un nom.",
+        examples: ["My dog is big. It is black.", "Where is the book? It is on the table."]
+      }
+    ]
+  },
+
+  have: {
+    title: "Le verbe HAVE (avoir) au présent",
+    sections: [
+      {
+        heading: "À quoi ça sert ?",
+        content: "Le verbe HAVE sert à exprimer ce qu'on possède.",
+        examples: ["I have a dog.", "She has two sisters.", "They have a car."]
+      },
+      {
+        heading: "⚠️ Attention à la 3ème personne",
+        highlight: "À la 3ème personne du singulier (he/she/it), HAVE devient HAS.",
+        examples: ["He has a cat.", "She has blue eyes."]
+      },
+      {
+        heading: "Formes affirmative / négative / interrogative",
+        table: {
+          headers: ["Affirmative", "Négative", "Interrogative"],
+          rows: [
+            ["I have", "I don't have", "Do I have?"],
+            ["You have", "You don't have", "Do you have?"],
+            ["He/She/It <b>has</b>", "He/She/It <b>doesn't</b> have", "<b>Does</b> he/she/it have?"],
+            ["We have", "We don't have", "Do we have?"],
+            ["They have", "They don't have", "Do they have?"]
+          ]
+        }
+      },
+      {
+        heading: "Astuce 💡",
+        highlight: "Le verbe HAVE a besoin de l'auxiliaire DO / DOES pour les formes négatives et interrogatives. À la 3ème personne du singulier, DO devient DOES.",
+      }
+    ]
+  },
+
+  presentsimple: {
+    title: "Le présent simple",
+    sections: [
+      {
+        heading: "À quoi ça sert ?",
+        content: "Le présent simple exprime des <b>habitudes</b>, des <b>vérités générales</b>, des <b>sentiments</b> ou des <b>goûts</b>.",
+        examples: ["I go to school every day.", "She likes music.", "The Earth is round."]
+      },
+      {
+        heading: "Forme affirmative ✅",
+        content: "On garde la base verbale. <b>Sauf à la 3ème personne du singulier : on ajoute -S.</b>",
+        table: {
+          headers: ["Pronom", "Exemple avec READ"],
+          rows: [
+            ["I", "I read"],
+            ["You", "You read"],
+            ["He / She / It", "He/She/It read<b>s</b>"],
+            ["We", "We read"],
+            ["They", "They read"]
+          ]
+        }
+      },
+      {
+        heading: "⚠️ Règles orthographiques à la 3ème personne",
+        highlight: "• Verbe se terminant par -o, -s, -i, -z, -ch, -sh → on ajoute -ES (ex: go → goes, watch → watches)\n• Verbe se terminant par consonne + Y → on remplace Y par -IES (ex: study → studies)",
+        examples: ["She goes to school.", "He watches TV.", "She studies English."]
+      },
+      {
+        heading: "Forme négative ❌ et interrogative ❓",
+        content: "On utilise l'auxiliaire <b>DO</b> (ou <b>DOES</b> à la 3ème personne).",
+        table: {
+          headers: ["Pronom", "Négative", "Interrogative"],
+          rows: [
+            ["I / You / We / They", "I don't read", "Do I read?"],
+            ["He / She / It", "He <b>doesn't</b> read", "<b>Does</b> she read?"]
+          ]
+        }
+      }
+    ]
+  },
+
+  presentcontinuous: {
+    title: "Le présent continu (BE + V-ING)",
+    sections: [
+      {
+        heading: "À quoi ça sert ?",
+        content: "Le présent continu décrit une <b>action en cours</b>, ou une <b>action planifiée</b>.",
+        examples: ["I am reading.", "She is dancing right now.", "They are playing football."]
+      },
+      {
+        heading: "Construction",
+        highlight: "Auxiliaire BE conjugué + base verbale + -ING",
+        table: {
+          headers: ["Pronom", "Affirmative", "Négative"],
+          rows: [
+            ["I", "am reading", "am not reading"],
+            ["You", "are reading", "are not reading"],
+            ["He / She / It", "is reading", "is not reading"],
+            ["We / They", "are reading", "are not reading"]
+          ]
+        }
+      },
+      {
+        heading: "⚠️ Règles orthographiques pour le -ING",
+        highlight: "• Verbe se terminant par -E muet : on supprime le E (ex: give → giving)\n• Verbe court (CVC) : on double la consonne finale (ex: swim → swimming, cut → cutting)\n• Verbe se terminant par -IE : on remplace par -YING (ex: lie → lying)",
+        examples: ["give → giving", "swim → swimming", "lie → lying"]
+      },
+      {
+        heading: "Forme interrogative ❓",
+        content: "À la forme interrogative, on <b>inverse</b> le sujet et l'auxiliaire BE.",
+        examples: ["Are you reading?", "Is she dancing?", "Are they playing?"]
+      }
+    ]
+  },
+
+  can: {
+    title: "CAN et CANNOT (CAN'T)",
+    sections: [
+      {
+        heading: "À quoi ça sert ?",
+        content: "CAN exprime la <b>capacité</b>, la <b>permission</b> ou la <b>possibilité</b>.",
+        examples: ["I can swim.", "She can speak English.", "Can you help me?"]
+      },
+      {
+        heading: "Règle d'or 🥇",
+        highlight: "CAN est un MODAL : il ne se conjugue JAMAIS. Pas de -S à la 3ème personne. Il est toujours suivi de la BASE VERBALE (sans TO).",
+        examples: ["She can swim. ✅", "She cans swim. ❌", "She can to swim. ❌", "She can swimming. ❌"]
+      },
+      {
+        heading: "Formes",
+        table: {
+          headers: ["Affirmative", "Négative", "Interrogative"],
+          rows: [
+            ["I can swim", "I cannot swim", "Can I swim?"],
+            ["She can swim", "She cannot swim", "Can she swim?"],
+            ["They can swim", "They cannot swim", "Can they swim?"]
+          ]
+        }
+      },
+      {
+        heading: "Forme négative",
+        highlight: "CAN NOT → CANNOT (en un mot) ou CAN'T (forme contractée)",
+      }
+    ]
+  },
+
+  articles: {
+    title: "Les articles : A / AN / Ø",
+    sections: [
+      {
+        heading: "A ou AN ?",
+        content: "On utilise <b>A</b> ou <b>AN</b> devant un nom singulier indéfini.",
+        highlight: "• A → devant un son CONSONNE\n• AN → devant un son VOYELLE (a, e, i, o, u)\nAttention : c'est le SON qui compte, pas la lettre !",
+        examples: ["a dog, a cat, a university (son [j])", "an elephant, an orange, an umbrella, an hour (h muet)"]
+      },
+      {
+        heading: "L'article zéro Ø",
+        content: "Les noms <b>pluriels</b> ou les noms <b>indénombrables</b> ne prennent pas d'article indéfini.",
+        examples: ["I have cats. (pas 'a cats')", "I drink water. (pas 'a water')", "I like music."]
+      },
+      {
+        heading: "Tableau récapitulatif",
+        table: {
+          headers: ["Situation", "Article", "Exemple"],
+          rows: [
+            ["Nom singulier, son consonne", "A", "a book, a car"],
+            ["Nom singulier, son voyelle", "AN", "an apple, an umbrella"],
+            ["Nom pluriel", "Ø (rien)", "cats, books"],
+            ["Nom indénombrable", "Ø (rien)", "water, music, rice"]
+          ]
+        }
+      }
+    ]
+  },
+
+  possessifs: {
+    title: "Les possessifs et le génitif",
+    sections: [
+      {
+        heading: "Les déterminants possessifs",
+        content: "En anglais, le possessif <b>dépend du possesseur</b>, pas du possédé.",
+        table: {
+          headers: ["Pronom sujet", "Possessif"],
+          rows: [
+            ["I", "my"],
+            ["You", "your"],
+            ["He", "his"],
+            ["She", "her"],
+            ["It", "its"],
+            ["We", "our"],
+            ["They", "their"]
+          ]
+        },
+        examples: ["It's her brother. (elle = her)", "It's his sister. (il = his)"]
+      },
+      {
+        heading: "Le génitif 's",
+        highlight: "Pour exprimer la possession, on utilise : POSSESSEUR + 'S + objet possédé",
+        examples: ["Tom's book = le livre de Tom", "My mum's car = la voiture de ma mère", "The children's room = la chambre des enfants"]
+      },
+      {
+        heading: "⚠️ Cas particuliers",
+        highlight: "• Si le possesseur est un pluriel en -S : on ajoute seulement l'apostrophe\n• Ex: My parents' room (la chambre de mes parents)\n• On interroge avec WHOSE : Whose pet is it?",
+      }
+    ]
+  },
+
+  pronoms: {
+    title: "Les pronoms personnels sujets",
+    sections: [
+      {
+        heading: "Tableau",
+        table: {
+          headers: ["Français", "Anglais"],
+          rows: [
+            ["Je", "I (toujours majuscule !)"],
+            ["Tu", "You"],
+            ["Il", "He"],
+            ["Elle", "She"],
+            ["Ça / Il (chose)", "It"],
+            ["Nous", "We"],
+            ["Vous", "You"],
+            ["Ils / Elles", "They"]
+          ]
+        }
+      },
+      {
+        heading: "Le pronom IT 💡",
+        highlight: "IT permet de désigner quelque chose d'inanimé (objet, animal, chose). Un pronom sert à ne pas répéter un nom.",
+        examples: ["My cat is big. It is black.", "Where is the book? It is on the table."]
+      }
+    ]
+  },
+
+  gouts: {
+    title: "Les verbes de goût",
+    sections: [
+      {
+        heading: "Les verbes de goût",
+        content: "En anglais, il existe plusieurs verbes pour exprimer ce qu'on aime ou n'aime pas.",
+        table: {
+          headers: ["Verbe", "Sens", "Intensité"],
+          rows: [
+            ["HATE", "détester", "❌❌❌"],
+            ["DISLIKE", "ne pas aimer", "❌❌"],
+            ["DON'T LIKE", "ne pas aimer", "❌"],
+            ["LIKE", "aimer bien", "❤️"],
+            ["ENJOY", "apprécier", "❤️❤️"],
+            ["LOVE", "adorer", "❤️❤️❤️"]
+          ]
+        }
+      },
+      {
+        heading: "Règle 🔑",
+        highlight: "Après chaque verbe de goût, on ajoute la terminaison -ING à la base verbale du verbe suivant.",
+        examples: ["I love swimming.", "She likes reading.", "He hates getting up early.", "Do you enjoy cooking?"]
+      },
+      {
+        heading: "Poser une question sur les goûts",
+        content: "On utilise l'auxiliaire DO / DOES.",
+        examples: ["Do you like swimming?", "Does she enjoy reading?"]
+      }
+    ]
+  }
+};
+
+// Additional topics not in main gram list but in PDF
+var EXTRA_LESSONS = {
+  demonstratifs: {
+    title: "Les démonstratifs",
+    sections: [
+      {
+        heading: "THIS / THAT / THESE / THOSE",
+        table: {
+          headers: ["", "Singulier", "Pluriel"],
+          rows: [
+            ["Proche", "THIS IS", "THESE ARE"],
+            ["Loin", "THAT IS", "THOSE ARE"]
+          ]
+        },
+        examples: ["This is my bag.", "That is her house.", "These are my books.", "Those are their cats."]
+      }
+    ]
+  },
+  therebeis: {
+    title: "Il y a : THERE IS / THERE ARE",
+    sections: [
+      {
+        heading: "Construction",
+        highlight: "• Singulier : THERE IS + nom singulier\n• Pluriel : THERE ARE + nom pluriel\n⚠️ Quand on cite plusieurs éléments, on regarde le PREMIER mot de la liste.",
+        examples: ["There is a cat. (Il y a un chat)", "There are cats. (Il y a des chats)", "There is a cat and a dog."]
+      }
+    ]
+  },
+  adjectifs: {
+    title: "L'ordre des adjectifs (Op.T.A.C.O.M.)",
+    sections: [
+      {
+        heading: "Règle",
+        content: "En anglais, les adjectifs sont placés <b>devant</b> le nom. Quand il y en a plusieurs, ils suivent cet ordre :",
+        highlight: "Op → T → A → C → O → M\nOpinion → Taille → Apparence/Âge → Couleur → Origine → Matière",
+        examples: ["A cute short chubby young grey American elephant.", "A beautiful big old red Italian car."]
+      }
+    ]
+  },
+  must: {
+    title: "MUST et MUSTN'T",
+    sections: [
+      {
+        heading: "MUST = obligation",
+        highlight: "MUST est un modal (invariable). Il exprime l'OBLIGATION. Toujours suivi de la base verbale.",
+        examples: ["You must wear a uniform. (Tu dois porter un uniforme)", "She must go to school."]
+      },
+      {
+        heading: "MUSTN'T = interdiction",
+        highlight: "MUST NOT → MUSTN'T exprime l'INTERDICTION.",
+        examples: ["You mustn't run in the corridor.", "He mustn't be late."]
+      }
+    ]
+  },
+  imperatif: {
+    title: "L'impératif",
+    sections: [
+      {
+        heading: "Forme affirmative",
+        highlight: "On utilise la BASE VERBALE seule (comme l'infinitif sans TO). Pas de sujet.",
+        examples: ["Take the cab!", "Open your book!", "Listen!"]
+      },
+      {
+        heading: "Forme avec WE → LET'S",
+        highlight: "Pour dire 'faisons quelque chose ensemble' : LET'S + base verbale",
+        examples: ["Let's go!", "Let's play!"]
+      },
+      {
+        heading: "Forme négative",
+        highlight: "DON'T + base verbale",
+        examples: ["Don't run!", "Don't talk in class!"]
+      }
+    ]
+  },
+  souhait: {
+    title: "Le souhait : WOULD LIKE / WANT TO",
+    sections: [
+      {
+        heading: "Deux façons d'exprimer un souhait",
+        table: {
+          headers: ["Expression", "Sens", "Style"],
+          rows: [
+            ["WOULD LIKE TO", "J'aimerais", "Poli"],
+            ["WANT TO", "Je veux", "Direct"]
+          ]
+        },
+        examples: ["I would like to sleep.", "I want to sleep.", "She would like to be a doctor."]
+      },
+      {
+        heading: "Construction",
+        highlight: "WOULD LIKE TO et WANT TO sont toujours suivis d'une BASE VERBALE.",
+      }
+    ]
+  },
+  frequence: {
+    title: "Les adverbes de fréquence",
+    sections: [
+      {
+        heading: "Les adverbes",
+        table: {
+          headers: ["Anglais", "Français", "Fréquence"],
+          rows: [
+            ["Always", "Toujours", "100%"],
+            ["Usually", "Habituellement", "~80%"],
+            ["Often", "Souvent", "~60%"],
+            ["Sometimes", "Parfois", "~40%"],
+            ["Seldom / Rarely", "Rarement", "~10%"],
+            ["Hardly ever", "Presque jamais", "~5%"],
+            ["Never", "Jamais", "0%"]
+          ]
+        }
+      },
+      {
+        heading: "Placement",
+        highlight: "Les adverbes de fréquence se placent AVANT le verbe principal, mais APRÈS BE.",
+        examples: ["I always eat breakfast.", "She is never late.", "They sometimes play football."]
+      }
+    ]
+  },
+  degre: {
+    title: "Les adverbes de degré",
+    sections: [
+      {
+        heading: "Ils expriment l'intensité",
+        content: "Les adverbes de degré se placent DEVANT l'adjectif.",
+        table: {
+          headers: ["Adverbe", "Sens", "Intensité"],
+          rows: [
+            ["A little", "Un peu", "░░░░"],
+            ["Pretty / Quite / Rather", "Assez / Plutôt", "██░░"],
+            ["Really / Very", "Vraiment / Très", "███░"],
+            ["Totally / Absolutely / Definitely", "Totalement", "████"]
+          ]
+        },
+        examples: ["She is a little tired.", "He is pretty tall.", "I am really happy.", "It is totally amazing!"]
+      }
+    ]
+  },
+  prepositions: {
+    title: "Les prépositions de lieu",
+    sections: [
+      {
+        heading: "Les prépositions de lieu",
+        table: {
+          headers: ["Anglais", "Français"],
+          rows: [
+            ["In front of", "Devant"],
+            ["Behind", "Derrière"],
+            ["Next to", "À côté de"],
+            ["On", "Sur"],
+            ["Under", "Sous"],
+            ["Far from", "Loin de"],
+            ["Between", "Entre"],
+            ["Near", "Près de"],
+            ["Above", "Au-dessus de"],
+            ["Below", "En dessous de"],
+            ["Among", "Parmi"],
+            ["In", "Dans"]
+          ]
+        },
+        examples: ["The cat is under the table.", "The school is next to the park.", "My bag is in front of the door."]
+      }
+    ]
+  },
+  connecteurs: {
+    title: "Les connecteurs",
+    sections: [
+      {
+        heading: "Pour structurer un texte",
+        table: {
+          headers: ["Anglais", "Français"],
+          rows: [
+            ["First (of all) / To start", "Tout d'abord / Pour commencer"],
+            ["Then / After / Next", "Puis / Après / Ensuite"],
+            ["Finally / In the end", "Enfin / Pour finir"],
+            ["Before", "Avant"],
+            ["And", "Et"],
+            ["But", "Mais"],
+            ["Because", "Parce que"]
+          ]
+        },
+        examples: ["First, I wake up. Then I have breakfast. Finally, I go to school."]
+      }
+    ]
+  },
+  interrogatifs: {
+    title: "Les pronoms interrogatifs",
+    sections: [
+      {
+        heading: "Les mots interrogatifs",
+        table: {
+          headers: ["Mot", "Sert à questionner sur..."],
+          rows: [
+            ["WHAT", "L'identité d'une chose"],
+            ["WHERE", "Un lieu"],
+            ["WHO", "Une personne"],
+            ["WHEN", "Le moment"],
+            ["HOW", "La manière"],
+            ["WHY", "La raison"],
+            ["HOW OLD", "L'âge"],
+            ["HOW MANY", "La quantité (dénombrable)"],
+            ["WHOSE", "L'appartenance"]
+          ]
+        },
+        examples: ["What is your name?", "Where do you live?", "How old are you?", "Whose bag is it?"]
+      },
+      {
+        heading: "Intonation 🎵",
+        highlight: "Les questions ouvertes (avec mot interrogatif) ont une intonation DESCENDANTE ↘",
+      }
+    ]
+  }
+};
+var EX = {
+  vocab: {
+    salutations: {
+      1: [
+        {type:'mcq', label:'Choix multiple', question:'Comment dit-on <b>Bonjour</b> en anglais ?', options:['Good morning','Good night','Goodbye','See you'], correct:0, explanation:'"Good morning" = Bonjour le matin.'},
+        {type:'mcq', label:'Choix multiple', question:'Comment dit-on <b>Au revoir</b> ?', options:['Hello','Good night','Goodbye','Good morning'], correct:2, explanation:'"Goodbye" ou "Bye" = Au revoir.'},
+        {type:'mcq', label:'Choix multiple', question:'Que veut dire <b>See you tomorrow</b> ?', options:['Bonne nuit','À demain','À plus tard','Salut'], correct:1, explanation:'"See you tomorrow" = À demain !'},
+        {type:'match', label:'Association', question:'Associe chaque expression à sa traduction.', pairs:[['Hello / Hi','Bonjour / Salut'],['Goodbye','Au revoir'],['See you tomorrow','À demain'],['Good night','Bonne nuit']]},
+        {type:'match', label:'Association', question:'Associe les salutations.', pairs:[['Good morning','Bonjour (matin)'],['Have a nice weekend','Passe un bon week-end'],['See you later','À plus tard'],['How are you?','Comment vas-tu ?']]},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase de salutation.', words:['morning','Good','class','!'], answer:'Good morning class!'},
+      ],
+      2: [
+        {type:'fill_bank', label:'Complète', question:'_____ you tomorrow !', bank:['See','Look','Watch','Go'], correct:'See', explanation:'"See you tomorrow" = À demain !'},
+        {type:'fill_bank', label:'Complète', question:'Have a nice _____!', bank:['weekend','day off','morning','night'], correct:'weekend', explanation:'"Have a nice weekend!" = Passe un bon week-end !'},
+        {type:'fill_bank', label:'Complète', question:'_____ you on Monday!', bank:['See','Look','Meet','Find'], correct:'See', explanation:'"See you on Monday!" = On se voit lundi !'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase pour dire au revoir.', words:['you','See','!','later'], answer:'See you later!'},
+        {type:'order', label:'Remets dans l ordre', question:'Pose une question pour demander comment ça va.', words:['are','How','you','?'], answer:'How are you?'},
+        {type:'fill_free', label:'Complète sans aide', question:'Comment dit-on "Passe un bon week-end" en anglais ?', correct:['have a nice weekend'], explanation:'Have a nice weekend!'},
+      ],
+      3: [
+        {type:'fill_free', label:'Traduis', question:'Traduis : "On se voit vendredi !"', correct:['see you on friday','see you friday'], explanation:'"See you on Friday!"'},
+        {type:'fill_free', label:'Traduis', question:'Traduis : "À demain et bonne soirée !"', correct:['see you tomorrow and have a nice evening','see you tomorrow'], explanation:'"See you tomorrow and have a nice evening!"'},
+        {type:'fill_free', label:'Complète sans aide', question:'Écris 2 façons différentes de dire "Au revoir" en anglais.', correct:['goodbye','bye','bye bye','see you'], explanation:'"Goodbye", "Bye", "Bye bye", "See you"...'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une réponse complète.', words:['fine','I','am','thank','you','!'], answer:'I am fine thank you!'},
+        {type:'fill_free', label:'Complète sans aide', question:'Comment dit-on "Ça va, merci !" en anglais ?', correct:['i am fine thank you','fine thank you','i am fine thanks'], explanation:'"I am fine, thank you!"'},
+      ]
+    },
+    emotions: {
+      1: [
+        {type:'mcq', label:'Choix multiple', question:'Que veut dire <b>Happy</b> ?', options:['Triste','Heureux','Fatigué','En colère'], correct:1, explanation:'Happy = Heureux.'},
+        {type:'mcq', label:'Choix multiple', question:'Comment dit-on <b>ennuyé</b> ?', options:['Angry','Tired','Bored','Sad'], correct:2, explanation:'Bored = ennuyé(e).'},
+        {type:'mcq', label:'Choix multiple', question:'Que veut dire <b>Scared</b> ?', options:['Heureux','Jaloux','Dégoûté','Effrayé'], correct:3, explanation:'Scared = effrayé(e).'},
+        {type:'match', label:'Association', question:'Associe chaque émotion.', pairs:[['Sad','Triste'],['Tired','Fatigué'],['Angry','Énervé'],['Bored','Ennuyé']]},
+        {type:'match', label:'Association', question:'Associe les émotions.', pairs:[['Happy','Heureux'],['Scared','Effrayé'],['Jealous','Jaloux'],['Disgusted','Dégoûté']]},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase.', words:['very','I','am','happy'], answer:'I am very happy'},
+      ],
+      2: [
+        {type:'fill_bank', label:'Complète', question:'I am _____ because I lost my book.', bank:['happy','sad','hungry','bored'], correct:'sad', explanation:'"Sad" = triste.'},
+        {type:'fill_bank', label:'Complète', question:'She is _____ of the dog. She runs away!', bank:['scared','happy','bored','jealous'], correct:'scared', explanation:'"Scared of" = avoir peur de.'},
+        {type:'fill_bank', label:'Complète', question:'He is _____ because his brother got a new bike.', bank:['jealous','tired','funny','kind'], correct:'jealous', explanation:'"Jealous" = jaloux.'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase sur les émotions.', words:['not','She','is','sad'], answer:'She is not sad'},
+        {type:'fill_free', label:'Complète sans aide', question:'Comment dit-on "Je suis dégoûté(e)" en anglais ?', correct:['i am disgusted','i am disgusted'], explanation:'"I am disgusted."'},
+        {type:'fill_free', label:'Complète sans aide', question:'Comment dit-on "Il est nerveux" en anglais ?', correct:['he is nervous','he is anxious'], explanation:'"He is nervous / anxious."'},
+      ],
+      3: [
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Elle a peur des araignées."', correct:['she is scared of spiders','she is frightened of spiders'], explanation:'"She is scared of spiders."'},
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Ils sont ennuyés en cours."', correct:['they are bored in class','they are bored'], explanation:'"They are bored in class."'},
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Je suis très fatigué(e) aujourd hui."', correct:['i am very tired today'], explanation:'"I am very tired today."'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase complète.', words:['nervous','is','He','before','the','exam'], answer:'He is nervous before the exam'},
+        {type:'fill_free', label:'Complète sans aide', question:'Écris une phrase pour dire comment tu te sens aujourd hui.', correct:['i am','i feel'], explanation:'Ex: I am happy today. / I am a little tired.'},
+      ]
+    },
+    animaux: {
+      1: [
+        {type:'mcq', label:'Choix multiple', question:'Que veut dire <b>a whale</b> ?', options:['Un requin','Une grenouille','Une baleine','Un hibou'], correct:2, explanation:'A whale = une baleine.'},
+        {type:'mcq', label:'Choix multiple', question:'Comment dit-on <b>un hibou</b> ?', options:['a lion','a snake','a frog','an owl'], correct:3, explanation:'An owl = un hibou.'},
+        {type:'mcq', label:'Choix multiple', question:'Quel article devant <b>elephant</b> ?', options:['a elephant','an elephant','the elephant','rien elephant'], correct:1, explanation:'"An elephant" car son commence par une voyelle.'},
+        {type:'match', label:'Association', question:'Associe les animaux.', pairs:[['a frog','une grenouille'],['an owl','un hibou'],['a snake','un serpent'],['a whale','une baleine']]},
+        {type:'match', label:'Association', question:'Associe les animaux.', pairs:[['a cat','un chat'],['a dog','un chien'],['a lion','un lion'],['a fish','un poisson']]},
+      ],
+      2: [
+        {type:'fill_bank', label:'Complète', question:'There is _____ in the tree. (un hibou)', bank:['an owl','a cat','a dog','a fish'], correct:'an owl', explanation:'"An owl" - son vocalique → "an".'},
+        {type:'fill_bank', label:'Complète', question:'My favourite animal is _____. It is very big!', bank:['an elephant','a cat','a frog','a fish'], correct:'an elephant', explanation:'"An elephant" est très grand.'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase.', words:['have','I','a','cat','and','a','dog'], answer:'I have a cat and a dog'},
+        {type:'fill_free', label:'Complète sans aide', question:'Comment dit-on "une grenouille" en anglais ?', correct:['a frog'], explanation:'"A frog" = une grenouille.'},
+        {type:'fill_free', label:'Complète sans aide', question:'Comment dit-on "un serpent" en anglais ?', correct:['a snake'], explanation:'"A snake" = un serpent.'},
+      ],
+      3: [
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Il y a un poisson et une grenouille dans la mare."', correct:['there is a fish and a frog in the pond'], explanation:'"There is a fish and a frog in the pond."'},
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Mon animal préféré est le lion."', correct:['my favourite animal is the lion','my favorite animal is the lion'], explanation:'"My favourite animal is the lion."'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase complète.', words:['is','My','pet','a','small','white','cat'], answer:'My pet is a small white cat'},
+        {type:'fill_free', label:'Complète sans aide', question:'Écris une phrase pour décrire ton animal préféré.', correct:['my favourite','i love','i like'], explanation:'Ex: My favourite animal is the dog because it is friendly.'},
+        {type:'fill_free', label:'Complète sans aide', question:'Traduis : "Les baleines sont très grandes."', correct:['whales are very big','whales are huge'], explanation:'"Whales are very big."'},
+      ]
+    },
+    famille: {
+      1: [
+        {type:'mcq', label:'Choix multiple', question:'Que veut dire <b>a nephew</b> ?', options:['Une nièce','Un neveu','Un cousin','Un oncle'], correct:1, explanation:'A nephew = un neveu.'},
+        {type:'mcq', label:'Choix multiple', question:'Comment dit-on <b>des jumeaux</b> ?', options:['siblings','twins','children','cousins'], correct:1, explanation:'Twins = des jumeaux.'},
+        {type:'mcq', label:'Choix multiple', question:'Que veut dire <b>a grandmother</b> ?', options:['Une mère','Une tante','Une grand-mère','Une cousine'], correct:2, explanation:'A grandmother = une grand-mère.'},
+        {type:'match', label:'Association', question:'Associe les membres de la famille.', pairs:[['a grandmother','une grand-mère'],['a husband','un mari'],['twins','des jumeaux'],['a pet','un animal de compagnie']]},
+        {type:'match', label:'Association', question:'Associe les membres de la famille.', pairs:[['a nephew','un neveu'],['a niece','une nièce'],['an uncle','un oncle'],['an aunt','une tante']]},
+      ],
+      2: [
+        {type:'fill_bank', label:'Complète', question:'My mum s sister is my _____.', bank:['aunt','niece','cousin','grandmother'], correct:'aunt', explanation:'My mum s sister = ma tante = my aunt.'},
+        {type:'fill_bank', label:'Complète', question:'My dad s mum is my _____.', bank:['aunt','grandmother','cousin','niece'], correct:'grandmother', explanation:'My dad s mum = ma grand-mère.'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase.', words:['have','I','a','brother','and','a','sister'], answer:'I have a brother and a sister'},
+        {type:'fill_free', label:'Complète sans aide', question:'Comment dit-on "un neveu" en anglais ?', correct:['a nephew'], explanation:'"A nephew" = un neveu.'},
+        {type:'fill_free', label:'Complète sans aide', question:'Comment dit-on "des jumeaux" en anglais ?', correct:['twins'], explanation:'"Twins" = des jumeaux.'},
+      ],
+      3: [
+        {type:'fill_free', label:'Traduis', question:'Traduis : "J ai un frère et deux sœurs."', correct:['i have a brother and two sisters'], explanation:'"I have a brother and two sisters."'},
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Mes grands-parents habitent en France."', correct:['my grandparents live in france'], explanation:'"My grandparents live in France."'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase avec génitif.', words:['room','my','is','parents','big'], answer:'my parents room is big'},
+        {type:'fill_free', label:'Complète sans aide', question:'Traduis : "Mon oncle a trois enfants."', correct:['my uncle has three children'], explanation:'"My uncle has three children."'},
+        {type:'fill_free', label:'Complète sans aide', question:'Écris une phrase pour présenter un membre de ta famille.', correct:['my','i have'], explanation:'Ex: My sister is called Emma. She is 14 years old.'},
+      ]
+    },
+    nourriture: {
+      1: [
+        {type:'mcq', label:'Choix multiple', question:'Que veut dire <b>a strawberry</b> ?', options:['Une cerise','Une fraise','Une poire','Une orange'], correct:1, explanation:'A strawberry = une fraise.'},
+        {type:'mcq', label:'Choix multiple', question:'Comment dit-on <b>du raisin</b> ?', options:['cherries','strawberry','grapes','pear'], correct:2, explanation:'Grapes = du raisin.'},
+        {type:'mcq', label:'Choix multiple', question:'Que veut dire <b>bread</b> ?', options:['Du beurre','Du lait','Du pain','De la confiture'], correct:2, explanation:'Bread = du pain.'},
+        {type:'match', label:'Association', question:'Associe les aliments.', pairs:[['bread','du pain'],['chicken','du poulet'],['an egg','un oeuf'],['grapes','du raisin']]},
+        {type:'match', label:'Association', question:'Associe les fruits.', pairs:[['a banana','une banane'],['an apple','une pomme'],['a strawberry','une fraise'],['cherries','des cerises']]},
+      ],
+      2: [
+        {type:'fill_bank', label:'Complète', question:'For breakfast, I eat _____ and drink orange juice.', bank:['biscuits','soda','pasta','tuna'], correct:'biscuits', explanation:'Biscuits = des gâteaux.'},
+        {type:'fill_bank', label:'Complète', question:'I don t eat meat. I eat _____ and vegetables.', bank:['fish','chicken','ham','tuna'], correct:'fish', explanation:'"Fish" = poisson.'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase sur les repas.', words:['eat','I','an','apple','every','day'], answer:'I eat an apple every day'},
+        {type:'fill_free', label:'Complète sans aide', question:'Comment dit-on "une fraise" en anglais ?', correct:['a strawberry'], explanation:'"A strawberry" = une fraise.'},
+        {type:'fill_free', label:'Complète sans aide', question:'Comment dit-on "du poulet" en anglais ?', correct:['chicken'], explanation:'"Chicken" = du poulet.'},
+      ],
+      3: [
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Je mange des pâtes et du poulet au déjeuner."', correct:['i eat pasta and chicken for lunch'], explanation:'"I eat pasta and chicken for lunch."'},
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Elle n aime pas les carottes."', correct:['she does not like carrots','she doesn t like carrots'], explanation:'"She doesn t like carrots."'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase sur le petit-déjeuner.', words:['cereals','eat','I','usually','for','breakfast'], answer:'I usually eat cereals for breakfast'},
+        {type:'fill_free', label:'Complète sans aide', question:'Traduis : "Il boit du jus d orange le matin."', correct:['he drinks orange juice in the morning'], explanation:'"He drinks orange juice in the morning."'},
+        {type:'fill_free', label:'Complète sans aide', question:'Décris ce que tu manges au petit-déjeuner en une phrase.', correct:['i eat','i have','i drink'], explanation:'Ex: For breakfast, I eat cereals and drink milk.'},
+      ]
+    },
+    ecole: {
+      1: [
+        {type:'mcq', label:'Choix multiple', question:'Comment dit-on <b>une trousse</b> ?', options:['a notebook','a pencil case','a ruler','a backpack'], correct:1, explanation:'A pencil case = une trousse.'},
+        {type:'mcq', label:'Choix multiple', question:'Comment dit-on <b>le théâtre</b> (matière) ?', options:['Music','Art','Drama','P.E.'], correct:2, explanation:'Drama = le théâtre.'},
+        {type:'mcq', label:'Choix multiple', question:'Que veut dire <b>a ruler</b> ?', options:['Une gomme','Un taille-crayon','Une règle','Un compas'], correct:2, explanation:'A ruler = une règle.'},
+        {type:'match', label:'Association', question:'Associe les matières scolaires.', pairs:[['Mathematics','les Mathématiques'],['Drama','Théâtre'],['P.E.','E.P.S.'],['Science','les Sciences']]},
+        {type:'match', label:'Association', question:'Associe les fournitures.', pairs:[['a pencil case','une trousse'],['a ruler','une règle'],['a notebook','un cahier'],['a backpack','un sac à dos']]},
+      ],
+      2: [
+        {type:'fill_bank', label:'Complète', question:'The books are in _____.', bank:['the library','the classroom','the playground','the staffroom'], correct:'the library', explanation:'The library = la bibliothèque.'},
+        {type:'fill_bank', label:'Complète', question:'We eat lunch in _____.', bank:['the dining hall','the library','the staffroom','the science lab'], correct:'the dining hall', explanation:'The dining hall = le réfectoire.'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase sur ton emploi du temps.', words:['have','I','English','on','Monday'], answer:'I have English on Monday'},
+        {type:'fill_free', label:'Complète sans aide', question:'Comment dit-on "la cour de récréation" en anglais ?', correct:['the playground'], explanation:'"The playground" = la cour de récréation.'},
+        {type:'fill_free', label:'Complète sans aide', question:'Comment dit-on "un taille-crayon" en anglais ?', correct:['a pencil sharpener'], explanation:'"A pencil sharpener" = un taille-crayon.'},
+      ],
+      3: [
+        {type:'fill_free', label:'Traduis', question:'Traduis : "J ai anglais et maths le lundi."', correct:['i have english and maths on monday'], explanation:'"I have English and Maths on Monday."'},
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Ma matière préférée est les sciences."', correct:['my favourite subject is science'], explanation:'"My favourite subject is Science."'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase sur l école.', words:['library','the','is','next','to','the','playground'], answer:'the library is next to the playground'},
+        {type:'fill_free', label:'Complète sans aide', question:'Traduis : "J ai oublié ma trousse à la maison."', correct:['i forgot my pencil case at home'], explanation:'"I forgot my pencil case at home."'},
+        {type:'fill_free', label:'Complète sans aide', question:'Écris le nom de 3 matières scolaires en anglais.', correct:['english','maths','science','drama','art','music','history'], explanation:'English, Maths, Science, Drama, Art, Music, History...'},
+      ]
+    },
+    hobbies: {
+      1: [
+        {type:'mcq', label:'Choix multiple', question:'Que veut dire <b>to swim</b> ?', options:['Dessiner','Nager','Cuisiner','Chanter'], correct:1, explanation:'To swim = nager.'},
+        {type:'mcq', label:'Choix multiple', question:'Comment dit-on <b>regarder la télé</b> ?', options:['to listen','to watch TV','to read','to draw'], correct:1, explanation:'To watch TV = regarder la télé.'},
+        {type:'mcq', label:'Choix multiple', question:'Que veut dire <b>to ride a bike</b> ?', options:['Nager','Marcher','Faire du vélo','Courir'], correct:2, explanation:'To ride a bike = faire du vélo.'},
+        {type:'match', label:'Association', question:'Associe les hobbies.', pairs:[['to cook','cuisiner'],['to dance','danser'],['to read','lire'],['to sing','chanter']]},
+        {type:'match', label:'Association', question:'Associe les hobbies.', pairs:[['to swim','nager'],['to paint','peindre'],['to garden','jardiner'],['to draw','dessiner']]},
+      ],
+      2: [
+        {type:'fill_bank', label:'Complète', question:'I love _____ video games after school.', bank:['playing','to play','play','played'], correct:'playing', explanation:'Après "love" → V-ING.'},
+        {type:'fill_bank', label:'Complète', question:'She enjoys _____ to music every evening.', bank:['listening','to listen','listen','listened'], correct:'listening', explanation:'Après "enjoy" → V-ING.'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase sur les hobbies.', words:['love','I','swimming','and','dancing'], answer:'I love swimming and dancing'},
+        {type:'fill_free', label:'Complète sans aide', question:'Comment dit-on "jouer de la guitare" en anglais ?', correct:['to play the guitar','play the guitar'], explanation:'"To play the guitar" = jouer de la guitare.'},
+        {type:'fill_free', label:'Complète sans aide', question:'Comment dit-on "prendre des photos" en anglais ?', correct:['to take photos','take photos'], explanation:'"To take photos" = prendre des photos.'},
+      ],
+      3: [
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Elle aime danser mais elle n aime pas chanter."', correct:['she likes dancing but she doesn t like singing'], explanation:'"She likes dancing but she doesn t like singing."'},
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Il joue de la guitare le weekend."', correct:['he plays the guitar at the weekend'], explanation:'"He plays the guitar at the weekend."'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase sur la routine.', words:['up','wakes','She','at','seven','o clock'], answer:'She wakes up at seven o clock'},
+        {type:'fill_free', label:'Complète sans aide', question:'Traduis : "Mon hobby préféré est la natation."', correct:['my favourite hobby is swimming'], explanation:'"My favourite hobby is swimming."'},
+        {type:'fill_free', label:'Complète sans aide', question:'Écris une phrase sur ce que tu fais après l école.', correct:['after school','i love','i like','i play'], explanation:'Ex: After school, I love playing video games.'},
+      ]
+    },
+    pays: {
+      1: [
+        {type:'mcq', label:'Choix multiple', question:'Quelle est la nationalité d une personne de Spain ?', options:['Swedish','Spanish','Italian','Greek'], correct:1, explanation:'Spain → Spanish.'},
+        {type:'mcq', label:'Choix multiple', question:'Comment dit-on <b>irlandais</b> ?', options:['Italian','Indian','Irish','Iranian'], correct:2, explanation:'Ireland → Irish.'},
+        {type:'mcq', label:'Choix multiple', question:'Quelle nationalité pour <b>Germany</b> ?', options:['Greek','Georgian','German','General'], correct:2, explanation:'Germany → German = allemand.'},
+        {type:'match', label:'Association', question:'Associe le pays et la nationalité.', pairs:[['Brazil','Brazilian'],['China','Chinese'],['Ireland','Irish'],['Germany','German']]},
+        {type:'match', label:'Association', question:'Associe le pays et la nationalité.', pairs:[['Japan','Japanese'],['Spain','Spanish'],['Italy','Italian'],['Australia','Australian']]},
+      ],
+      2: [
+        {type:'fill_bank', label:'Complète', question:'She is from Japan. She is _____.', bank:['Japanese','Chinese','Korean','Indian'], correct:'Japanese', explanation:'Japan → Japanese.'},
+        {type:'fill_bank', label:'Complète', question:'He is from the USA. He is _____.', bank:['British','American','Australian','Canadian'], correct:'American', explanation:'USA → American.'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase.', words:['is','She','French','and','speaks','French'], answer:'She is French and speaks French'},
+        {type:'fill_free', label:'Complète sans aide', question:'Comment dit-on "britannique" en anglais ?', correct:['british'], explanation:'"British" = britannique.'},
+        {type:'fill_free', label:'Complète sans aide', question:'Quelle est la nationalité d une personne venant d Australie ?', correct:['australian'], explanation:'"Australian" = australien(ne).'},
+      ],
+      3: [
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Il est australien et parle anglais."', correct:['he is australian and he speaks english'], explanation:'"He is Australian and he speaks English."'},
+        {type:'fill_free', label:'Traduis', question:'Traduis : "La capitale du Royaume-Uni est Londres."', correct:['the capital of the united kingdom is london'], explanation:'"The capital of the United Kingdom is London."'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase complète.', words:['is','She','French','lives','and','she','in','Paris'], answer:'She is French and she lives in Paris'},
+        {type:'fill_free', label:'Complète sans aide', question:'Traduis : "Ils parlent espagnol au Mexique."', correct:['they speak spanish in mexico'], explanation:'"They speak Spanish in Mexico."'},
+        {type:'fill_free', label:'Complète sans aide', question:'Écris une phrase pour te présenter : nationalité et langue.', correct:['i am','i speak','i live'], explanation:'Ex: I am French and I speak French and English.'},
+      ]
+    },
+    corps: {
+      1: [
+        {type:'mcq', label:'Choix multiple', question:'Que veut dire <b>a knee</b> ?', options:['Un coude','Un genou','Un poignet','Une épaule'], correct:1, explanation:'A knee = un genou.'},
+        {type:'mcq', label:'Choix multiple', question:'Comment dit-on <b>un coude</b> ?', options:['a knee','a shoulder','an elbow','a thumb'], correct:2, explanation:'An elbow = un coude.'},
+        {type:'mcq', label:'Choix multiple', question:'Que veut dire <b>a thumb</b> ?', options:['Un doigt','Un pouce','Une main','Un poing'], correct:1, explanation:'A thumb = un pouce.'},
+        {type:'match', label:'Association', question:'Associe les parties du corps.', pairs:[['an elbow','un coude'],['a shoulder','une épaule'],['a thumb','un pouce'],['a stomach','un ventre']]},
+        {type:'match', label:'Association', question:'Associe les parties du corps.', pairs:[['an eye','un oeil'],['a nose','un nez'],['a mouth','une bouche'],['an ear','une oreille']]},
+      ],
+      2: [
+        {type:'fill_bank', label:'Complète', question:'I have two _____ and two arms.', bank:['legs','ears','eyes','hands'], correct:'legs', explanation:'I have two legs and two arms.'},
+        {type:'fill_bank', label:'Complète', question:'She has beautiful blue _____.', bank:['eyes','ears','knees','elbows'], correct:'eyes', explanation:'She has blue eyes.'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase.', words:['have','I','two','hands','and','ten','fingers'], answer:'I have two hands and ten fingers'},
+        {type:'fill_free', label:'Complète sans aide', question:'Comment dit-on "un genou" en anglais ?', correct:['a knee'], explanation:'"A knee" = un genou.'},
+        {type:'fill_free', label:'Complète sans aide', question:'Comment dit-on "une épaule" en anglais ?', correct:['a shoulder'], explanation:'"A shoulder" = une épaule.'},
+      ],
+      3: [
+        {type:'fill_free', label:'Traduis', question:'Traduis : "J ai mal à l épaule."', correct:['my shoulder hurts'], explanation:'"My shoulder hurts."'},
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Elle a les yeux bleus et les cheveux bouclés."', correct:['she has blue eyes and curly hair'], explanation:'"She has blue eyes and curly hair."'},
+        {type:'order', label:'Remets dans l ordre', question:'Décris un personnage.', words:['has','He','short','dark','hair','and','brown','eyes'], answer:'He has short dark hair and brown eyes'},
+        {type:'fill_free', label:'Complète sans aide', question:'Traduis : "Les humains ont deux oreilles et deux yeux."', correct:['humans have two ears and two eyes'], explanation:'"Humans have two ears and two eyes."'},
+        {type:'fill_free', label:'Complète sans aide', question:'Décris ton apparence physique en une phrase.', correct:['i have','my hair','my eyes'], explanation:'Ex: I have brown eyes and straight dark hair.'},
+      ]
+    },
+    vetements: {
+      1: [
+        {type:'mcq', label:'Choix multiple', question:'Que veut dire <b>a jumper</b> ?', options:['Une jupe','Un pantalon','Un pull','Une cravate'], correct:2, explanation:'A jumper = un pull.'},
+        {type:'mcq', label:'Choix multiple', question:'Comment dit-on <b>des chaussettes</b> ?', options:['shoes','jewellery','socks','trousers'], correct:2, explanation:'Socks = des chaussettes.'},
+        {type:'mcq', label:'Choix multiple', question:'Que veut dire <b>a skirt</b> ?', options:['Un pull','Un pantalon','Une jupe','Une chemise'], correct:2, explanation:'A skirt = une jupe.'},
+        {type:'match', label:'Association', question:'Associe les vêtements.', pairs:[['a skirt','une jupe'],['socks','des chaussettes'],['shoes','des chaussures'],['a tie','une cravate']]},
+        {type:'match', label:'Association', question:'Associe les vêtements.', pairs:[['a shirt','une chemise'],['a jumper','un pull'],['trousers','un pantalon'],['jewellery','des bijoux']]},
+      ],
+      2: [
+        {type:'fill_bank', label:'Complète', question:'She is wearing a _____ skirt and white socks.', bank:['blue','big','heavy','fast'], correct:'blue', explanation:'"She is wearing a blue skirt."'},
+        {type:'fill_bank', label:'Complète', question:'It is cold today. I wear a _____ and a scarf.', bank:['jumper','skirt','tie','socks'], correct:'jumper', explanation:'"A jumper" = un pull.'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase.', words:['wearing','He','is','a','blue','shirt'], answer:'He is wearing a blue shirt'},
+        {type:'fill_free', label:'Complète sans aide', question:'Comment dit-on "des chaussures" en anglais ?', correct:['shoes'], explanation:'"Shoes" = des chaussures.'},
+        {type:'fill_free', label:'Complète sans aide', question:'Comment dit-on "un pantalon" en anglais ?', correct:['a pair of trousers','trousers'], explanation:'"A pair of trousers" = un pantalon.'},
+      ],
+      3: [
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Il porte une chemise bleue et un pantalon noir."', correct:['he is wearing a blue shirt and black trousers'], explanation:'"He is wearing a blue shirt and black trousers."'},
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Qu est-ce qu elle porte ?"', correct:['what is she wearing?'], explanation:'"What is she wearing?"'},
+        {type:'order', label:'Remets dans l ordre', question:'Décris une tenue.', words:['wearing','She','is','a','red','jumper','and','black','shoes'], answer:'She is wearing a red jumper and black shoes'},
+        {type:'fill_free', label:'Complète sans aide', question:'Traduis : "Je ne porte pas de cravate à l école."', correct:['i do not wear a tie at school','i don t wear a tie at school'], explanation:'"I don t wear a tie at school."'},
+        {type:'fill_free', label:'Complète sans aide', question:'Décris ce que tu portes aujourd hui.', correct:['i am wearing','i wear','i have'], explanation:'Ex: I am wearing a blue jumper and black trousers.'},
+      ]
+    },
+    ville: {
+      1: [
+        {type:'mcq', label:'Choix multiple', question:'Que veut dire <b>a roundabout</b> ?', options:['Un feu rouge','Un pont','Un rond-point','Un passage piéton'], correct:2, explanation:'A roundabout = un rond-point.'},
+        {type:'mcq', label:'Choix multiple', question:'Comment dit-on <b>tourner à gauche</b> ?', options:['go straight','turn right','turn left','cross the street'], correct:2, explanation:'Turn left = tourner à gauche.'},
+        {type:'mcq', label:'Choix multiple', question:'Que veut dire <b>a bakery</b> ?', options:['Une banque','Un musée','Un coiffeur','Une boulangerie'], correct:3, explanation:'A bakery = une boulangerie.'},
+        {type:'match', label:'Association', question:'Associe les lieux.', pairs:[['a bakery','une boulangerie'],['a museum','un musée'],['a florist','un fleuriste'],['a cathedral','une cathédrale']]},
+        {type:'match', label:'Association', question:'Associe les directions.', pairs:[['go straight','tout droit'],['turn left','tourner à gauche'],['turn right','tourner à droite'],['cross the street','traverser la rue']]},
+      ],
+      2: [
+        {type:'fill_bank', label:'Complète', question:'Go straight, then _____ right at the traffic lights.', bank:['turn','go','cross','take'], correct:'turn', explanation:'"Turn right" = tourner à droite.'},
+        {type:'fill_bank', label:'Complète', question:'The museum is _____ the park.', bank:['next to','in front','cross','turn'], correct:'next to', explanation:'"Next to" = à côté de.'},
+        {type:'order', label:'Remets dans l ordre', question:'Donne des directions.', words:['straight','Go','then','turn','left'], answer:'Go straight then turn left'},
+        {type:'fill_free', label:'Complète sans aide', question:'Comment dit-on "un rond-point" en anglais ?', correct:['a roundabout'], explanation:'"A roundabout" = un rond-point.'},
+        {type:'fill_free', label:'Complète sans aide', question:'Comment dit-on "des feux de signalisation" en anglais ?', correct:['traffic lights'], explanation:'"Traffic lights" = des feux de signalisation.'},
+      ],
+      3: [
+        {type:'fill_free', label:'Traduis', question:'Traduis : "La bibliothèque est en face de la banque."', correct:['the library is in front of the bank'], explanation:'"The library is in front of the bank."'},
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Prends la première à droite après le rond-point."', correct:['take the first right after the roundabout'], explanation:'"Take the first right after the roundabout."'},
+        {type:'order', label:'Remets dans l ordre', question:'Donne des directions précises.', words:['the','past','Go','museum','then','turn','right'], answer:'Go past the museum then turn right'},
+        {type:'fill_free', label:'Complète sans aide', question:'Traduis : "Il y a un supermarché dans ma rue."', correct:['there is a supermarket in my street'], explanation:'"There is a supermarket in my street."'},
+        {type:'fill_free', label:'Complète sans aide', question:'Explique en anglais comment aller de l école à la bibliothèque (invente).', correct:['go','turn','straight','left','right'], explanation:'Ex: Go straight, then turn left. The library is next to the park.'},
+      ]
+    },
+    couleurs: {
+      1: [
+        {type:'mcq', label:'Choix multiple', question:'Que veut dire <b>purple</b> ?', options:['Rose','Violet','Gris','Marron'], correct:1, explanation:'Purple = violet.'},
+        {type:'mcq', label:'Choix multiple', question:'Comment dit-on <b>gris</b> ?', options:['brown','black','white','grey'], correct:3, explanation:'Grey = gris.'},
+        {type:'mcq', label:'Choix multiple', question:'Combien fait <b>thirty + twelve</b> ?', options:['52','42','32','48'], correct:1, explanation:'30 + 12 = 42 → forty-two.'},
+        {type:'match', label:'Association', question:'Associe les couleurs.', pairs:[['red','rouge'],['blue','bleu'],['green','vert'],['yellow','jaune']]},
+        {type:'match', label:'Association', question:'Associe les couleurs.', pairs:[['white','blanc'],['black','noir'],['grey','gris'],['purple','violet']]},
+      ],
+      2: [
+        {type:'fill_bank', label:'Complète', question:'The sky is _____ and the sun is yellow.', bank:['blue','red','green','black'], correct:'blue', explanation:'The sky is blue = le ciel est bleu.'},
+        {type:'fill_bank', label:'Complète', question:'I am _____ years old.', bank:['eleven','eleventh','one','teen'], correct:'eleven', explanation:'11 = eleven.'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase avec une couleur.', words:['is','My','bag','black','and','red'], answer:'My bag is black and red'},
+        {type:'fill_free', label:'Complète sans aide', question:'Écris le nombre 47 en lettres.', correct:['forty-seven','forty seven'], explanation:'47 = forty-seven.'},
+        {type:'fill_free', label:'Complète sans aide', question:'Écris le nombre 83 en lettres.', correct:['eighty-three','eighty three'], explanation:'83 = eighty-three.'},
+      ],
+      3: [
+        {type:'fill_free', label:'Traduis', question:'Traduis : "J ai une robe rouge et des chaussures noires."', correct:['i have a red dress and black shoes'], explanation:'"I have a red dress and black shoes."'},
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Il y a quatre-vingt-seize élèves dans mon école."', correct:['there are ninety-six students in my school'], explanation:'"There are ninety-six students in my school."'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase avec une couleur et un nombre.', words:['have','I','two','blue','pens','and','one','red','pencil'], answer:'I have two blue pens and one red pencil'},
+        {type:'fill_free', label:'Complète sans aide', question:'Écris le nombre 99 en lettres.', correct:['ninety-nine','ninety nine'], explanation:'99 = ninety-nine.'},
+        {type:'fill_free', label:'Complète sans aide', question:'Décris ton sac ou ta trousse : couleur(s) et contenu.', correct:['my bag','my pencil case','is','and'], explanation:'Ex: My pencil case is blue and green. It has pens and a ruler.'},
+      ]
+    },
+    maison: {
+      1: [
+        {type:'mcq', label:'Choix multiple', question:'Que veut dire <b>the kitchen</b> ?', options:['Le salon','La chambre','La cuisine','Le couloir'], correct:2, explanation:'The kitchen = la cuisine.'},
+        {type:'mcq', label:'Choix multiple', question:'Comment dit-on <b>à l étage</b> ?', options:['downstairs','in the hall','upstairs','in the attic'], correct:2, explanation:'Upstairs = à l étage.'},
+        {type:'mcq', label:'Choix multiple', question:'Que veut dire <b>the living room</b> ?', options:['La salle à manger','La chambre','Le couloir','Le salon'], correct:3, explanation:'The living room = le salon.'},
+        {type:'match', label:'Association', question:'Associe les pièces.', pairs:[['the bedroom','la chambre'],['the bathroom','la salle de bain'],['the living room','le salon'],['the attic','le grenier']]},
+        {type:'match', label:'Association', question:'Associe les pièces.', pairs:[['the kitchen','la cuisine'],['the garage','le garage'],['the basement','le sous-sol'],['the corridor','le couloir']]},
+      ],
+      2: [
+        {type:'fill_bank', label:'Complète', question:'My bedroom is _____.', bank:['upstairs','downstairs','outside','in the garden'], correct:'upstairs', explanation:'My bedroom is upstairs.'},
+        {type:'fill_bank', label:'Complète', question:'We watch TV in _____.', bank:['the living room','the bathroom','the attic','the garage'], correct:'the living room', explanation:'The living room = le salon.'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase sur la maison.', words:['is','The','kitchen','downstairs','next','to','the','dining','room'], answer:'The kitchen is downstairs next to the dining room'},
+        {type:'fill_free', label:'Complète sans aide', question:'Comment dit-on "le grenier" en anglais ?', correct:['the attic'], explanation:'"The attic" = le grenier.'},
+        {type:'fill_free', label:'Complète sans aide', question:'Comment dit-on "au rez-de-chaussée" en anglais ?', correct:['downstairs'], explanation:'"Downstairs" = au rez-de-chaussée.'},
+      ],
+      3: [
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Ma chambre est à l étage, à côté de la salle de bain."', correct:['my bedroom is upstairs next to the bathroom'], explanation:'"My bedroom is upstairs next to the bathroom."'},
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Il y a un grand salon et une petite cuisine."', correct:['there is a big living room and a small kitchen'], explanation:'"There is a big living room and a small kitchen."'},
+        {type:'order', label:'Remets dans l ordre', question:'Décris une maison.', words:['has','My','house','five','rooms','and','a','garden'], answer:'My house has five rooms and a garden'},
+        {type:'fill_free', label:'Complète sans aide', question:'Traduis : "La salle à manger est en face du salon."', correct:['the dining room is in front of the living room'], explanation:'"The dining room is in front of the living room."'},
+        {type:'fill_free', label:'Complète sans aide', question:'Décris ta maison ou ton appartement en 2 phrases.', correct:['my house','my flat','there is','there are'], explanation:'Ex: My house has a garden. There are four bedrooms upstairs.'},
+      ]
+    },
+    meteo: {
+      1: [
+        {type:'mcq', label:'Choix multiple', question:'Que veut dire <b>It is snowy</b> ?', options:['Il pleut','Il neige','Il y a du vent','Il gèle'], correct:1, explanation:'It is snowy = il neige.'},
+        {type:'mcq', label:'Choix multiple', question:'Comment dit-on <b>lundi</b> ?', options:['Tuesday','Wednesday','Monday','Thursday'], correct:2, explanation:'Monday = lundi.'},
+        {type:'mcq', label:'Choix multiple', question:'Que veut dire <b>summer</b> ?', options:['L hiver','Le printemps','L automne','L été'], correct:3, explanation:'Summer = l été.'},
+        {type:'match', label:'Association', question:'Associe la météo.', pairs:[['It is sunny','Il fait soleil'],['It is rainy','Il pleut'],['It is windy','Il y a du vent'],['It is snowy','Il neige']]},
+        {type:'match', label:'Association', question:'Associe les jours de la semaine.', pairs:[['Monday','lundi'],['Wednesday','mercredi'],['Friday','vendredi'],['Sunday','dimanche']]},
+      ],
+      2: [
+        {type:'fill_bank', label:'Complète', question:'My favourite season is _____ because it is hot.', bank:['summer','winter','spring','autumn'], correct:'summer', explanation:'Summer = l été.'},
+        {type:'fill_bank', label:'Complète', question:'In December, it is often _____ in the UK.', bank:['freezing','hot','sunny','warm'], correct:'freezing', explanation:'Freezing = glacial.'},
+        {type:'order', label:'Remets dans l ordre', question:'Décris la météo.', words:['is','It','very','cold','and','windy','today'], answer:'It is very cold and windy today'},
+        {type:'fill_free', label:'Complète sans aide', question:'Comment dit-on "Il y a de l orage" en anglais ?', correct:['it is stormy'], explanation:'"It is stormy" = il y a de l orage.'},
+        {type:'fill_free', label:'Complète sans aide', question:'Quel est le mois après October ?', correct:['november'], explanation:'November = novembre.'},
+      ],
+      3: [
+        {type:'fill_free', label:'Traduis', question:'Traduis : "En hiver, il fait souvent froid et il neige."', correct:['in winter it is often cold and snowy'], explanation:'"In winter, it is often cold and snowy."'},
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Ma saison préférée est le printemps parce qu il fait doux."', correct:['my favourite season is spring because it is mild'], explanation:'"My favourite season is spring because it is mild."'},
+        {type:'order', label:'Remets dans l ordre', question:'Décris la météo d une saison.', words:['In','summer','is','it','hot','and','sunny','in','France'], answer:'In summer it is hot and sunny in France'},
+        {type:'fill_free', label:'Complète sans aide', question:'Traduis : "Il fait très chaud en juillet et en août."', correct:['it is very hot in july and august'], explanation:'"It is very hot in July and August."'},
+        {type:'fill_free', label:'Complète sans aide', question:'Décris la météo d aujourd hui en anglais.', correct:['it is','today','sunny','rainy','cloudy'], explanation:'Ex: Today it is cloudy and a little cold.'},
+      ]
+    },
+    physique: {
+      1: [
+        {type:'mcq', label:'Choix multiple', question:'Que veut dire <b>curly</b> ?', options:['Lisse','Ondulé','Bouclé','Chauve'], correct:2, explanation:'Curly = bouclé.'},
+        {type:'mcq', label:'Choix multiple', question:'Comment dit-on <b>grand</b> (taille) ?', options:['big','large','tall','strong'], correct:2, explanation:'Tall = grand (pour une personne).'},
+        {type:'mcq', label:'Choix multiple', question:'Que veut dire <b>bald</b> ?', options:['Blond','Roux','Chauve','Bouclé'], correct:2, explanation:'Bald = chauve.'},
+        {type:'match', label:'Association', question:'Associe les descriptions physiques.', pairs:[['curly','bouclé'],['bald','chauve'],['tall','grand'],['slim','mince']]},
+        {type:'match', label:'Association', question:'Associe les descriptions.', pairs:[['straight','lisse'],['wavy','ondulé'],['dark','foncé'],['blond','blond']]},
+      ],
+      2: [
+        {type:'fill_bank', label:'Complète', question:'She has _____ hair and blue eyes.', bank:['curly','bald','strong','fat'], correct:'curly', explanation:'She has curly hair.'},
+        {type:'fill_bank', label:'Complète', question:'He is very _____ — he goes to the gym every day.', bank:['strong','bald','wavy','oval'], correct:'strong', explanation:'Strong = fort.'},
+        {type:'order', label:'Remets dans l ordre', question:'Décris quelqu un.', words:['has','He','short','dark','hair'], answer:'He has short dark hair'},
+        {type:'fill_free', label:'Complète sans aide', question:'Comment dit-on "des taches de rousseur" en anglais ?', correct:['freckles'], explanation:'"Freckles" = des taches de rousseur.'},
+        {type:'fill_free', label:'Complète sans aide', question:'Comment dit-on "ondulé" (cheveux) en anglais ?', correct:['wavy'], explanation:'"Wavy" = ondulé.'},
+      ],
+      3: [
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Elle est grande et mince avec les cheveux bouclés roux."', correct:['she is tall and slim with curly ginger hair'], explanation:'"She is tall and slim with curly ginger hair."'},
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Il porte des lunettes et a une moustache."', correct:['he wears glasses and has a moustache'], explanation:'"He wears glasses and has a moustache."'},
+        {type:'order', label:'Remets dans l ordre', question:'Décris un personnage complètement.', words:['is','She','quite','short','with','long','wavy','blonde','hair'], answer:'She is quite short with long wavy blonde hair'},
+        {type:'fill_free', label:'Complète sans aide', question:'Traduis : "Mon frère est grand et fort avec les cheveux courts."', correct:['my brother is tall and strong with short hair'], explanation:'"My brother is tall and strong with short hair."'},
+        {type:'fill_free', label:'Complète sans aide', question:'Décris ton apparence physique en 2-3 phrases en anglais.', correct:['i am','i have','my hair','my eyes'], explanation:'Ex: I am quite tall. I have curly dark hair and brown eyes.'},
+      ]
+    },
+    personnalite: {
+      1: [
+        {type:'mcq', label:'Choix multiple', question:'Que veut dire <b>shy</b> ?', options:['Drôle','Gentil','Timide','Courageux'], correct:2, explanation:'Shy = timide.'},
+        {type:'mcq', label:'Choix multiple', question:'Comment dit-on <b>sociable</b> ?', options:['shy','serious','outgoing','loyal'], correct:2, explanation:'Outgoing = sociable.'},
+        {type:'mcq', label:'Choix multiple', question:'Que veut dire <b>kind</b> ?', options:['Intelligent','Gentil','Drôle','Courageux'], correct:1, explanation:'Kind = gentil(le).'},
+        {type:'match', label:'Association', question:'Associe les traits de personnalité.', pairs:[['funny','drôle'],['kind','gentil'],['shy','timide'],['brave','courageux']]},
+        {type:'match', label:'Association', question:'Associe les traits de personnalité.', pairs:[['smart','intelligent'],['serious','sérieux'],['loyal','loyal'],['outgoing','sociable']]},
+      ],
+      2: [
+        {type:'fill_bank', label:'Complète', question:'My best friend is very _____ — she makes me laugh!', bank:['funny','shy','serious','bored'], correct:'funny', explanation:'Funny = drôle.'},
+        {type:'fill_bank', label:'Complète', question:'He is very _____ — he always helps his friends.', bank:['kind','eccentric','outgoing','shy'], correct:'kind', explanation:'Kind = gentil.'},
+        {type:'order', label:'Remets dans l ordre', question:'Décris quelqu un.', words:['is','She','very','kind','and','funny'], answer:'She is very kind and funny'},
+        {type:'fill_free', label:'Complète sans aide', question:'Comment dit-on "courageux" en anglais ?', correct:['brave','courageous'], explanation:'"Brave" ou "courageous" = courageux.'},
+        {type:'fill_free', label:'Complète sans aide', question:'Comment dit-on "excentrique" en anglais ?', correct:['eccentric'], explanation:'"Eccentric" = excentrique.'},
+      ],
+      3: [
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Mon frère est intelligent et loyal mais un peu timide."', correct:['my brother is smart and loyal but a little shy'], explanation:'"My brother is smart and loyal but a little shy."'},
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Elle est très sociable et fait des amis facilement."', correct:['she is very outgoing and makes friends easily'], explanation:'"She is very outgoing and makes friends easily."'},
+        {type:'order', label:'Remets dans l ordre', question:'Décris ta personnalité.', words:['am','I','quite','shy','but','very','kind'], answer:'I am quite shy but very kind'},
+        {type:'fill_free', label:'Complète sans aide', question:'Traduis : "Mon meilleur ami est drôle et vraiment loyal."', correct:['my best friend is funny and really loyal'], explanation:'"My best friend is funny and really loyal."'},
+        {type:'fill_free', label:'Complète sans aide', question:'Décris ta personnalité en 2 phrases.', correct:['i am','quite','very','a little'], explanation:'Ex: I am quite shy but very kind. I am also funny!'},
+      ]
+    },
+    lieuxecole: {
+      1: [
+        {type:'mcq', label:'Choix multiple', question:'Que veut dire <b>the playground</b> ?', options:['La bibliothèque','La cour de récréation','Le réfectoire','La salle de sport'], correct:1, explanation:'The playground = la cour de récréation.'},
+        {type:'mcq', label:'Choix multiple', question:'Comment dit-on <b>le réfectoire</b> ?', options:['the library','the staffroom','the dining hall','the ICT room'], correct:2, explanation:'The dining hall = le réfectoire.'},
+        {type:'mcq', label:'Choix multiple', question:'Que veut dire <b>the staffroom</b> ?', options:['La salle informatique','Le bureau du directeur','La salle des professeurs','La bibliothèque'], correct:2, explanation:'The staffroom = la salle des professeurs.'},
+        {type:'match', label:'Association', question:'Associe les lieux de l école.', pairs:[['the library','la bibliothèque'],['the science lab','le labo de sciences'],['the staffroom','la salle des profs'],['the ICT room','la salle informatique']]},
+        {type:'match', label:'Association', question:'Associe les lieux.', pairs:[['the playground','la cour de récréation'],['the dining hall','le réfectoire'],['the classroom','la salle de classe'],['the sports pitch','le terrain de sport']]},
+      ],
+      2: [
+        {type:'fill_bank', label:'Complète', question:'The books are in _____.', bank:['the library','the playground','the gym','the office'], correct:'the library', explanation:'The library = la bibliothèque.'},
+        {type:'fill_bank', label:'Complète', question:'We eat lunch in _____.', bank:['the dining hall','the library','the staffroom','the ICT room'], correct:'the dining hall', explanation:'The dining hall = le réfectoire.'},
+        {type:'order', label:'Remets dans l ordre', question:'Décris un lieu de l école.', words:['is','The','playground','next','to','the','sports','pitch'], answer:'The playground is next to the sports pitch'},
+        {type:'fill_free', label:'Complète sans aide', question:'Comment dit-on "le laboratoire de sciences" en anglais ?', correct:['the science lab'], explanation:'"The science lab" = le laboratoire de sciences.'},
+        {type:'fill_free', label:'Complète sans aide', question:'Comment dit-on "la salle informatique" en anglais ?', correct:['the ict room','the computer room'], explanation:'"The ICT room" = la salle informatique.'},
+      ],
+      3: [
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Le bureau du directeur est à côté de la bibliothèque."', correct:['the head s office is next to the library'], explanation:'"The head s office is next to the library."'},
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Nous avons cours de sciences dans le laboratoire."', correct:['we have science in the science lab'], explanation:'"We have Science in the science lab."'},
+        {type:'order', label:'Remets dans l ordre', question:'Décris ton école.', words:['is','My','school','has','a','big','playground','and','a','library'], answer:'My school has a big playground and a library'},
+        {type:'fill_free', label:'Complète sans aide', question:'Traduis : "La cour de récréation est derrière le bâtiment principal."', correct:['the playground is behind the main building'], explanation:'"The playground is behind the main building."'},
+        {type:'fill_free', label:'Complète sans aide', question:'Décris deux lieux de ton collège en anglais.', correct:['the','there is','there are','library','playground'], explanation:'Ex: There is a big library and a science lab in my school.'},
+      ]
+    },
+    presentation: {
+      1: [
+        {type:'mcq', label:'Choix multiple', question:'Comment demander le prénom de quelqu un ?', options:['How old are you?','How are you?','What is your first name?','Where do you live?'], correct:2, explanation:'"What is your first name?"'},
+        {type:'mcq', label:'Choix multiple', question:'Comment demander l âge de quelqu un ?', options:['How are you?','How old are you?','Where do you live?','Who are you?'], correct:1, explanation:'"How old are you?"'},
+        {type:'mcq', label:'Choix multiple', question:'Comment demander où quelqu un habite ?', options:['How are you?','How old are you?','What is your name?','Where do you live?'], correct:3, explanation:'"Where do you live?"'},
+        {type:'match', label:'Association', question:'Associe les questions et traductions.', pairs:[['How old are you?','Quel âge as-tu ?'],['Where do you live?','Où habites-tu ?'],['How are you?','Comment vas-tu ?'],['What is your nationality?','De quelle nationalité es-tu ?']]},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une question.', words:['old','How','are','you','?'], answer:'How old are you?'},
+      ],
+      2: [
+        {type:'fill_bank', label:'Complète', question:'_____ do you live?', bank:['Where','Who','What','How'], correct:'Where', explanation:'"Where do you live?"'},
+        {type:'fill_bank', label:'Complète', question:'My name _____ Emma and I _____ 12.', bank:['is / am','am / is','is / is','am / am'], correct:'is / am', explanation:'"My name IS Emma and I AM 12."'},
+        {type:'order', label:'Remets dans l ordre', question:'Présente-toi.', words:['name','My','is','Tom','and','I','am','11'], answer:'My name is Tom and I am 11'},
+        {type:'fill_free', label:'Complète sans aide', question:'Comment dit-on "De quelle nationalité es-tu ?" en anglais ?', correct:['what is your nationality?'], explanation:'"What is your nationality?"'},
+        {type:'fill_free', label:'Complète sans aide', question:'Réponds : "Where do you live?" (invente une ville)', correct:['i live in'], explanation:'Ex: I live in Lyon, in France.'},
+      ],
+      3: [
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Quel est ton nom de famille ?"', correct:['what is your last name?','what is your surname?'], explanation:'"What is your last name / surname?"'},
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Je m appelle Léa, j ai 11 ans et j habite à Poitiers."', correct:['my name is lea i am 11 and i live in poitiers'], explanation:'"My name is Léa, I am 11 and I live in Poitiers."'},
+        {type:'order', label:'Remets dans l ordre', question:'Pose une question complète.', words:['your','What','is','nationality','?'], answer:'What is your nationality?'},
+        {type:'fill_free', label:'Complète sans aide', question:'Traduis : "Je suis française et je parle français et anglais."', correct:['i am french and i speak french and english'], explanation:'"I am French and I speak French and English."'},
+        {type:'fill_free', label:'Complète sans aide', question:'Présente-toi en 3 phrases en anglais.', correct:['my name is','i am','i live in'], explanation:'Ex: My name is Emma. I am 11 years old. I live in Paris.'},
+      ]
+    },
+    fetes: {
+      1: [
+        {type:'mcq', label:'Choix multiple', question:'Que veut dire <b>a ghost</b> ?', options:['Un vampire','Un monstre','Un fantôme','Un loup-garou'], correct:2, explanation:'A ghost = un fantôme.'},
+        {type:'mcq', label:'Choix multiple', question:'Comment dit-on <b>le Père Noël</b> ?', options:['Father Christmas','Santa Claus','Saint Nick','Christmas Man'], correct:1, explanation:'Santa Claus = le Père Noël.'},
+        {type:'mcq', label:'Choix multiple', question:'Que veut dire <b>a pumpkin</b> ?', options:['Un fantôme','Une sorcière','Une citrouille','Un monstre'], correct:2, explanation:'A pumpkin = une citrouille.'},
+        {type:'match', label:'Association', question:'Associe le vocabulaire Halloween.', pairs:[['a witch','une sorcière'],['a pumpkin','une citrouille'],['a ghost','un fantôme'],['a bat','une chauve-souris']]},
+        {type:'match', label:'Association', question:'Associe le vocabulaire Noël.', pairs:[['a Christmas tree','un sapin de Noël'],['a gift','un cadeau'],['a reindeer','un renne'],['a snowman','un bonhomme de neige']]},
+      ],
+      2: [
+        {type:'fill_bank', label:'Complète', question:'At Halloween, children say "_____!" to get sweets.', bank:['trick or treat','happy halloween','boo','scary'], correct:'trick or treat', explanation:'"Trick or treat!"'},
+        {type:'fill_bank', label:'Complète', question:'At Christmas, Santa Claus delivers _____ to children.', bank:['gifts','sweets','cards','money'], correct:'gifts', explanation:'Gifts = des cadeaux.'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase sur Halloween.', words:['is','Halloween','October','on','31st'], answer:'Halloween is on October 31st'},
+        {type:'fill_free', label:'Complète sans aide', question:'Comment dit-on "un bonhomme de neige" en anglais ?', correct:['a snowman'], explanation:'"A snowman" = un bonhomme de neige.'},
+        {type:'fill_free', label:'Complète sans aide', question:'Comment dit-on "un loup-garou" en anglais ?', correct:['a werewolf'], explanation:'"A werewolf" = un loup-garou.'},
+      ],
+      3: [
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Les enfants se déguisent en monstres et en sorcières."', correct:['children dress up as monsters and witches'], explanation:'"Children dress up as monsters and witches."'},
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Le Père Noël arrive sur un traîneau."', correct:['santa claus arrives on a sleigh'], explanation:'"Santa Claus arrives on a sleigh."'},
+        {type:'order', label:'Remets dans l ordre', question:'Décris Halloween.', words:['dress','Children','up','as','ghosts','and','vampires'], answer:'Children dress up as ghosts and vampires'},
+        {type:'fill_free', label:'Complète sans aide', question:'Traduis : "Il y a des décorations de Noël partout."', correct:['there are christmas decorations everywhere'], explanation:'"There are Christmas decorations everywhere."'},
+        {type:'fill_free', label:'Complète sans aide', question:'Décris une fête anglophone en 2 phrases.', correct:['halloween','christmas','thanksgiving'], explanation:'Ex: Halloween is on October 31st. Children dress up as monsters.'},
+      ]
+    },
+    nombres: {
+      1: [
+        {type:'mcq', label:'Choix multiple', question:'Comment dit-on <b>17</b> en anglais ?', options:['seventy','seven','seventeen','seventh'], correct:2, explanation:'17 = seventeen.'},
+        {type:'mcq', label:'Choix multiple', question:'Que veut dire <b>forty</b> ?', options:['14','4','40','44'], correct:2, explanation:'Forty = 40.'},
+        {type:'mcq', label:'Choix multiple', question:'Comment dit-on <b>90</b> ?', options:['nineteen','nine','ninety','ninth'], correct:2, explanation:'90 = ninety.'},
+        {type:'match', label:'Association', question:'Associe les nombres.', pairs:[['20','twenty'],['50','fifty'],['80','eighty'],['100','one hundred']]},
+        {type:'match', label:'Association', question:'Associe les nombres.', pairs:[['11','eleven'],['12','twelve'],['13','thirteen'],['15','fifteen']]},
+      ],
+      2: [
+        {type:'fill_bank', label:'Complète', question:'I am _____ years old.', bank:['eleven','eleventh','one','teen'], correct:'eleven', explanation:'11 = eleven.'},
+        {type:'fill_bank', label:'Complète', question:'There are _____ days in a week.', bank:['seven','six','eight','five'], correct:'seven', explanation:'There are seven days in a week.'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase avec un nombre.', words:['have','I','two','sisters','and','one','brother'], answer:'I have two sisters and one brother'},
+        {type:'fill_free', label:'Complète sans aide', question:'Écris le nombre 47 en lettres.', correct:['forty-seven','forty seven'], explanation:'47 = forty-seven.'},
+        {type:'fill_free', label:'Complète sans aide', question:'Écris le nombre 63 en lettres.', correct:['sixty-three','sixty three'], explanation:'63 = sixty-three.'},
+      ],
+      3: [
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Il y a trente élèves dans ma classe."', correct:['there are thirty students in my class'], explanation:'"There are thirty students in my class."'},
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Mon école a quatre-vingt-seize élèves."', correct:['my school has ninety-six students'], explanation:'"My school has ninety-six students."'},
+        {type:'fill_free', label:'Complète sans aide', question:'Écris le nombre 99 en lettres.', correct:['ninety-nine','ninety nine'], explanation:'99 = ninety-nine.'},
+        {type:'fill_free', label:'Complète sans aide', question:'Écris le nombre 78 en lettres.', correct:['seventy-eight','seventy eight'], explanation:'78 = seventy-eight.'},
+        {type:'fill_free', label:'Complète sans aide', question:'Traduis : "J ai quatorze stylos et six crayons."', correct:['i have fourteen pens and six pencils'], explanation:'"I have fourteen pens and six pencils."'},
+      ]
+    },
+  },
+  gram: {
+    be: {
+      1: [
+        {type:'mcq', label:'Choix multiple', question:'Complète : She _____ my sister.', options:['am','is','are','be'], correct:1, explanation:'She → IS.'},
+        {type:'mcq', label:'Choix multiple', question:'Complète : We _____ in the classroom.', options:['am','is','are','be'], correct:2, explanation:'We → ARE.'},
+        {type:'mcq', label:'Choix multiple', question:'Complète : I _____ happy today.', options:['am','is','are','be'], correct:0, explanation:'I → AM.'},
+        {type:'match', label:'Association', question:'Associe le pronom et la forme de BE.', pairs:[['I','am'],['You','are'],['He / She / It','is'],['They','are']]},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase affirmative.', words:['am','I','French'], answer:'I am French'},
+      ],
+      2: [
+        {type:'fill_bank', label:'Complète', question:'_____ she French? No, she _____ not.', bank:['Is / is','Are / are','Am / am','Is / are'], correct:'Is / is', explanation:'"Is she French? No, she is not."'},
+        {type:'fill_bank', label:'Complète', question:'They _____ not happy. They _____ bored.', bank:['are / are','is / is','am / am','are / is'], correct:'are / are', explanation:'They → ARE.'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase négative.', words:['not','happy','am','I'], answer:'I am not happy'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une question.', words:['she','Is','British','?'], answer:'Is she British?'},
+        {type:'fill_free', label:'Complète sans aide', question:'Écris la forme négative de : "They are tired."', correct:['they are not tired'], explanation:'"They are not tired."'},
+      ],
+      3: [
+        {type:'fill_free', label:'Complète sans aide', question:'Écris la forme interrogative de : "She is happy."', correct:['is she happy?'], explanation:'"Is she happy?"'},
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Est-ce qu ils sont fatigués ?"', correct:['are they tired?'], explanation:'"Are they tired?"'},
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Nous ne sommes pas en retard."', correct:['we are not late'], explanation:'"We are not late."'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une question négative.', words:['not','Are','you','tired','?'], answer:'Are you not tired?'},
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Il n est pas anglais, il est irlandais."', correct:['he is not english he is irish'], explanation:'"He is not English, he is Irish."'},
+      ]
+    },
+    have: {
+      1: [
+        {type:'mcq', label:'Choix multiple', question:'Complète : He _____ a dog.', options:['have','has','is','are'], correct:1, explanation:'He/She/It → HAS.'},
+        {type:'mcq', label:'Choix multiple', question:'Complète : I _____ two sisters.', options:['have','has','is','am'], correct:0, explanation:'I → HAVE.'},
+        {type:'mcq', label:'Choix multiple', question:'Complète : They _____ a big house.', options:['has','is','have','am'], correct:2, explanation:'They → HAVE.'},
+        {type:'match', label:'Association', question:'Associe affirmative et négative.', pairs:[['I have','I don t have'],['She has','She doesn t have'],['We have','We don t have'],['They have','They don t have']]},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase affirmative.', words:['have','I','a','cat','and','a','dog'], answer:'I have a cat and a dog'},
+      ],
+      2: [
+        {type:'fill_bank', label:'Complète', question:'_____ he have a sister? Yes, he _____.', bank:['Does / does','Do / do','Is / is','Does / has'], correct:'Does / does', explanation:'"Does he have?" - 3ème pers. → DOES.'},
+        {type:'fill_bank', label:'Complète', question:'She _____ a pet. She _____ a cat called Mochi.', bank:['has / has','have / have','has / have','have / has'], correct:'has / has', explanation:'She → HAS.'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une question.', words:['Do','you','have','a','pet','?'], answer:'Do you have a pet?'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase négative.', words:['doesn t','She','have','a','brother'], answer:'She doesn t have a brother'},
+        {type:'fill_free', label:'Complète sans aide', question:'Écris la forme interrogative de : "They have a car."', correct:['do they have a car?'], explanation:'"Do they have a car?"'},
+      ],
+      3: [
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Est-ce qu il a des frères et sœurs ?"', correct:['does he have brothers and sisters?'], explanation:'"Does he have brothers and sisters?"'},
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Elle n a pas d animal de compagnie."', correct:['she does not have a pet','she doesn t have a pet'], explanation:'"She doesn t have a pet."'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une question négative.', words:['Don t','you','have','a','pencil','case','?'], answer:'Don t you have a pencil case?'},
+        {type:'fill_free', label:'Complète sans aide', question:'Écris une phrase : parle de ce que tu as.', correct:['i have'], explanation:'Ex: I have two sisters and a cat.'},
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Nous n avons pas cours de sport aujourd hui."', correct:['we don t have pe today','we don t have p.e. today'], explanation:'"We don t have P.E. today."'},
+      ]
+    },
+    can: {
+      1: [
+        {type:'mcq', label:'Choix multiple', question:'Laquelle est CORRECTE ?', options:['She cans swim.','She can swims.','She can swim.','She can swimming.'], correct:2, explanation:'CAN invariable + BASE VERBALE.'},
+        {type:'mcq', label:'Choix multiple', question:'Que signifie CAN dans "I can swim" ?', options:['J aime nager','Je dois nager','Je sais nager','Je veux nager'], correct:2, explanation:'CAN = capacité.'},
+        {type:'mcq', label:'Choix multiple', question:'Complète : _____ you help me?', options:['Do','Are','Can','Have'], correct:2, explanation:'"Can you help me?"'},
+        {type:'match', label:'Association', question:'Associe CAN / CANNOT.', pairs:[['I can swim','Je sais nager'],['She cannot fly','Elle ne peut pas voler'],['Can you dance?','Sais-tu danser ?'],['They cannot drive','Ils ne savent pas conduire']]},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase avec CAN.', words:['can','I','swim','and','dance'], answer:'I can swim and dance'},
+      ],
+      2: [
+        {type:'fill_bank', label:'Complète', question:'I _____ play the guitar but I _____ sing.', bank:['can / cannot','cannot / can','can / can','cannot / cannot'], correct:'can / cannot', explanation:'"I can play guitar but I cannot sing."'},
+        {type:'fill_bank', label:'Complète', question:'_____ she speak Chinese? No, she _____.', bank:['Can / cannot','Does / doesn t','Is / isn t','Has / hasn t'], correct:'Can / cannot', explanation:'"Can she speak Chinese? No, she cannot."'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une question avec CAN.', words:['Can','you','swim','?'], answer:'Can you swim?'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase négative.', words:['cannot','He','play','the','piano'], answer:'He cannot play the piano'},
+        {type:'fill_free', label:'Complète sans aide', question:'Écris une phrase : qu est-ce que tu sais faire ?', correct:['i can'], explanation:'Ex: I can swim and I can play the guitar.'},
+      ],
+      3: [
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Est-ce qu il peut venir demain ?"', correct:['can he come tomorrow?'], explanation:'"Can he come tomorrow?"'},
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Elle sait parler anglais et espagnol."', correct:['she can speak english and spanish'], explanation:'"She can speak English and Spanish."'},
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Nous ne pouvons pas courir en classe."', correct:['we cannot run in class','we can t run in class'], explanation:'"We cannot run in class."'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase complexe avec CAN.', words:['can','She','swim','but','she','cannot','ride','a','bike'], answer:'She can swim but she cannot ride a bike'},
+        {type:'fill_free', label:'Complète sans aide', question:'Écris 2 choses que tu sais faire et 1 que tu ne sais pas faire.', correct:['i can','i cannot'], explanation:'Ex: I can dance and swim. I cannot play the piano.'},
+      ]
+    },
+    presentsimple: {
+      1: [
+        {type:'mcq', label:'Choix multiple', question:'Complète : She _____ to school every day.', options:['go','goes','gos','is going'], correct:1, explanation:'She → 3ème pers. → -S.'},
+        {type:'mcq', label:'Choix multiple', question:'Complète : I _____ breakfast every morning.', options:['eat','eats','eating','ate'], correct:0, explanation:'I → base verbale, pas de -S.'},
+        {type:'mcq', label:'Choix multiple', question:'Quelle forme est correcte au négatif ?', options:['She don t like apples.','She doesn t likes apples.','She doesn t like apples.','She isn t like apples.'], correct:2, explanation:'"She doesn t like" → DOESN T + base verbale.'},
+        {type:'match', label:'Association', question:'Associe les formes négatives.', pairs:[['I read','I don t read'],['He reads','He doesn t read'],['We play','We don t play'],['She watches','She doesn t watch']]},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase au présent simple.', words:['eats','She','cereals','every','morning'], answer:'She eats cereals every morning'},
+      ],
+      2: [
+        {type:'fill_bank', label:'Complète', question:'My dad _____ dinner every evening.', bank:['cook','cooks','is cooking','cooked'], correct:'cooks', explanation:'"My dad cooks" - 3ème pers. sing. → -S.'},
+        {type:'fill_bank', label:'Complète', question:'She _____ English but she _____ like Maths.', bank:['loves / doesn t','love / don t','loves / don t','love / doesn t'], correct:'loves / doesn t', explanation:'She → 3ème pers.'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une question.', words:['Does','she','go','to','school','?'], answer:'Does she go to school?'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase négative.', words:['doesn t','He','like','vegetables'], answer:'He doesn t like vegetables'},
+        {type:'fill_free', label:'Complète sans aide', question:'Écris la 3ème personne du verbe "watch".', correct:['watches'], explanation:'watch → watches (verbe en -ch → +es).'},
+      ],
+      3: [
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Mon frère ne mange pas de légumes."', correct:['my brother doesn t eat vegetables','my brother does not eat vegetables'], explanation:'"My brother doesn t eat vegetables."'},
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Est-ce que ta sœur joue d un instrument ?"', correct:['does your sister play an instrument?'], explanation:'"Does your sister play an instrument?"'},
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Elle se lève à 7h et prend le bus pour aller à l école."', correct:['she gets up at 7 and takes the bus to school'], explanation:'"She gets up at 7 and takes the bus to school."'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase complexe.', words:['She','every','plays','the','guitar','weekend','but','she','doesn t','sing'], answer:'She plays the guitar every weekend but she doesn t sing'},
+        {type:'fill_free', label:'Complète sans aide', question:'Décris ta routine du matin en 2 phrases au présent simple.', correct:['i wake up','i get up','i eat','i go'], explanation:'Ex: I wake up at 7. I eat cereals and go to school.'},
+      ]
+    },
+    presentcontinuous: {
+      1: [
+        {type:'mcq', label:'Choix multiple', question:'Complète : She _____ now. (lire)', options:['read','reads','is reading','are reading'], correct:2, explanation:'Présent continu = BE + V-ING.'},
+        {type:'mcq', label:'Choix multiple', question:'Quelle forme de "swim" au présent continu ?', options:['swimming','swiming','swimmed','swims'], correct:0, explanation:'swim → swimming (CVC → doublement).'},
+        {type:'mcq', label:'Choix multiple', question:'Complète : We _____ football right now.', options:['play','plays','are playing','is playing'], correct:2, explanation:'We → are playing.'},
+        {type:'match', label:'Association', question:'Associe le sujet et la forme.', pairs:[['I','am playing'],['She','is dancing'],['They','are singing'],['We','are watching']]},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase au présent continu.', words:['is','She','reading','a','book'], answer:'She is reading a book'},
+      ],
+      2: [
+        {type:'fill_bank', label:'Complète', question:'Look! He _____ in the pool!', bank:['is swimming','swims','swim','are swimming'], correct:'is swimming', explanation:'Action en cours → présent continu.'},
+        {type:'fill_bank', label:'Complète', question:'They _____ TV. They _____ football outside.', bank:['aren t watching / are playing','are watching / are playing','isn t watching / is playing','are watching / aren t playing'], correct:'aren t watching / are playing', explanation:'"They aren t watching TV. They are playing football."'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une question au présent continu.', words:['Are','you','doing','your','homework','?'], answer:'Are you doing your homework?'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase négative.', words:['is','not','She','dancing'], answer:'She is not dancing'},
+        {type:'fill_free', label:'Complète sans aide', question:'Complète au présent continu : "I _____ (listen) to music."', correct:['am listening'], explanation:'"I am listening to music."'},
+      ],
+      3: [
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Ils ne regardent pas la télé, ils jouent aux cartes."', correct:['they are not watching tv they are playing cards'], explanation:'"They are not watching TV, they are playing cards."'},
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Qu est-ce que tu fais en ce moment ?"', correct:['what are you doing?','what are you doing right now?'], explanation:'"What are you doing (right now)?"'},
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Elle est en train d apprendre l anglais."', correct:['she is learning english'], explanation:'"She is learning English."'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase complexe.', words:['is','He','playing','football','while','his','sister','is','reading'], answer:'He is playing football while his sister is reading'},
+        {type:'fill_free', label:'Complète sans aide', question:'Décris ce que tu fais en ce moment (2 phrases au présent continu).', correct:['i am'], explanation:'Ex: I am sitting in class. I am learning English.'},
+      ]
+    },
+    articles: {
+      1: [
+        {type:'mcq', label:'Choix multiple', question:'Complète : I have _____ umbrella.', options:['a','an','the','rien'], correct:1, explanation:'"Umbrella" → son voyelle → "AN".'},
+        {type:'mcq', label:'Choix multiple', question:'Quel article devant "university" ?', options:['a','an','the','rien'], correct:0, explanation:'"University" → son consonne [j] → "A".'},
+        {type:'mcq', label:'Choix multiple', question:'Complète : She has _____ cat and _____ dog.', options:['a / a','an / an','a / an','an / a'], correct:0, explanation:'"A cat" et "a dog" - sons consonnes.'},
+        {type:'match', label:'A ou AN ?', question:'Associe chaque mot avec l article correct.', pairs:[['elephant','an elephant'],['dog','a dog'],['orange','an orange'],['cat','a cat']]},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase avec le bon article.', words:['have','I','an','umbrella'], answer:'I have an umbrella'},
+      ],
+      2: [
+        {type:'fill_bank', label:'Complète', question:'I eat _____ apple and _____ yogurt for breakfast.', bank:['an / a','a / an','a / a','an / an'], correct:'an / a', explanation:'"Apple" → AN. "Yogurt" → A.'},
+        {type:'fill_bank', label:'Complète', question:'She is _____ teacher. She has _____ owl.', bank:['a / an','an / a','a / a','an / an'], correct:'a / an', explanation:'"A teacher" et "an owl".'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase avec les bons articles.', words:['have','I','a','dog','and','an','elephant'], answer:'I have a dog and an elephant'},
+        {type:'fill_free', label:'Complète sans aide', question:'Quel article devant "hour" ? Pourquoi ?', correct:['an hour','an'], explanation:'"An hour" car le h est muet.'},
+        {type:'fill_free', label:'Complète sans aide', question:'Complète : "She is _____ artist."', correct:['an artist'], explanation:'"An artist" - son voyelle.'},
+      ],
+      3: [
+        {type:'fill_free', label:'Traduis', question:'Traduis : "J ai un chien et une orange."', correct:['i have a dog and an orange'], explanation:'"I have a dog and an orange."'},
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Elle est infirmière et a un chat."', correct:['she is a nurse and she has a cat'], explanation:'"She is a nurse and she has a cat."'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase avec les bons articles.', words:['is','She','a','nurse','and','she','has','an','owl'], answer:'She is a nurse and she has an owl'},
+        {type:'fill_free', label:'Complète sans aide', question:'Écris 3 noms d animaux avec leur article.', correct:['a cat','a dog','an elephant','an owl'], explanation:'Ex: a cat, a dog, an elephant, an owl...'},
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Il est acteur et il a une voiture et un vélo."', correct:['he is an actor and he has a car and a bike'], explanation:'"He is AN actor and he has a car and a bike."'},
+      ]
+    },
+    possessifs: {
+      1: [
+        {type:'mcq', label:'Choix multiple', question:'Complète : Marie is a girl. _____ dog is cute.', options:['His','Her','My','Their'], correct:1, explanation:'Marie = fille → HER.'},
+        {type:'mcq', label:'Choix multiple', question:'Complète : Tom is a boy. _____ sister is funny.', options:['Her','My','His','Their'], correct:2, explanation:'Tom = garçon → HIS.'},
+        {type:'mcq', label:'Choix multiple', question:'Comment dit-on "le livre de Tom" ?', options:['The book of Tom','Tom s book','Tom book','Books Tom'], correct:1, explanation:'POSSESSEUR + S + objet.'},
+        {type:'match', label:'Association', question:'Associe le pronom et le possessif.', pairs:[['I','my'],['He','his'],['She','her'],['They','their']]},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase possessive.', words:['is','Tom s','cat','white'], answer:'Tom s cat is white'},
+      ],
+      2: [
+        {type:'fill_bank', label:'Complète', question:'My brother is tall. _____ hair is dark.', bank:['His','Her','Their','My'], correct:'His', explanation:'My brother → masculin → HIS.'},
+        {type:'fill_bank', label:'Complète', question:'My sister loves music. _____ favourite singer is Taylor Swift.', bank:['Her','His','My','Their'], correct:'Her', explanation:'My sister → féminin → HER.'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase avec le génitif.', words:['is','Emma s','bag','blue','and','red'], answer:'Emma s bag is blue and red'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase possessive.', words:['sister','My','is','called','Lea'], answer:'My sister is called Lea'},
+        {type:'fill_free', label:'Complète sans aide', question:'Comment dit-on "la chambre de mes parents" en anglais ?', correct:['my parents room'], explanation:'"My parents room" - pluriel en -s → apostrophe seule.'},
+      ],
+      3: [
+        {type:'fill_free', label:'Traduis', question:'Traduis : "C est la chambre de mes parents."', correct:['it is my parents room','it s my parents room'], explanation:'"It s my parents room."'},
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Le vélo de mon frère est rouge."', correct:['my brother s bike is red'], explanation:'"My brother s bike is red."'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase avec génitif et possessif.', words:['is','My','sister s','room','next','to','my','room'], answer:'My sister s room is next to my room'},
+        {type:'fill_free', label:'Complète sans aide', question:'Traduis : "Le chien des enfants est très grand."', correct:['the children s dog is very big'], explanation:'"The children s dog" - pluriel irrégulier.'},
+        {type:'fill_free', label:'Complète sans aide', question:'Écris une phrase pour décrire un objet qui appartient à quelqu un.', correct:['s ','my','his','her'], explanation:'Ex: Tom s pen is blue.'},
+      ]
+    },
+    pronoms: {
+      1: [
+        {type:'mcq', label:'Choix multiple', question:'Quel pronom remplace "le chat" (une chose) ?', options:['He','She','It','They'], correct:2, explanation:'Un animal ou une chose → IT.'},
+        {type:'mcq', label:'Choix multiple', question:'Comment dit-on "Nous" en anglais (sujet) ?', options:['You','They','We','Us'], correct:2, explanation:'"Nous" (sujet) = WE.'},
+        {type:'mcq', label:'Choix multiple', question:'Quel pronom pour "Emma et Léa" ?', options:['He','She','We','They'], correct:3, explanation:'Deux personnes = THEY.'},
+        {type:'match', label:'Association', question:'Associe le pronom français et anglais.', pairs:[['Je','I'],['Nous','We'],['Ils / Elles','They'],['Ça / Il (chose)','It']]},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase avec le bon pronom.', words:['They','are','in','the','classroom'], answer:'They are in the classroom'},
+      ],
+      2: [
+        {type:'fill_bank', label:'Complète', question:'My sister is funny. _____ makes me laugh.', bank:['She','He','It','They'], correct:'She', explanation:'"My sister" → SHE.'},
+        {type:'fill_bank', label:'Complète', question:'My book is on the table. _____ is red.', bank:['It','He','She','They'], correct:'It', explanation:'Un livre (chose) → IT.'},
+        {type:'order', label:'Remets dans l ordre', question:'Remplace le nom par un pronom.', words:['She','is','my','best','friend'], answer:'She is my best friend'},
+        {type:'fill_free', label:'Complète sans aide', question:'Quel pronom remplace "ma mère" ?', correct:['she'], explanation:'"Ma mère" = féminin → SHE.'},
+        {type:'fill_free', label:'Complète sans aide', question:'Quel pronom remplace "mon frère et moi" ?', correct:['we'], explanation:'"Mon frère et moi" → WE.'},
+      ],
+      3: [
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Mon frère et moi, nous jouons au foot."', correct:['my brother and i play football'], explanation:'"My brother and I play football."'},
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Ma sœur et son ami jouent de la guitare."', correct:['my sister and her friend play the guitar'], explanation:'"My sister and her friend play the guitar."'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase avec le bon pronom.', words:['and','My','friends','I','love','swimming'], answer:'My friends and I love swimming'},
+        {type:'fill_free', label:'Complète sans aide', question:'Réécris : "Tom and Emma are happy." avec un pronom.', correct:['they are happy'], explanation:'"They are happy."'},
+        {type:'fill_free', label:'Complète sans aide', question:'Traduis : "Ma chatte s appelle Luna. Elle est blanche."', correct:['my cat is called luna she is white'], explanation:'"My cat is called Luna. She is white."'},
+      ]
+    },
+    gouts: {
+      1: [
+        {type:'mcq', label:'Choix multiple', question:'Quel verbe exprime qu on aime vraiment BEAUCOUP ?', options:['dislike','like','love','hate'], correct:2, explanation:'LOVE > ENJOY > LIKE > DON T LIKE > DISLIKE > HATE.'},
+        {type:'mcq', label:'Choix multiple', question:'Que signifie <b>hate</b> ?', options:['Aimer','Adorer','Détester','Apprécier'], correct:2, explanation:'Hate = détester.'},
+        {type:'mcq', label:'Choix multiple', question:'Complète : She _____ swimming. (adorer - 3ème pers.)', options:['loves','love','like','hates'], correct:0, explanation:'"She loves swimming."'},
+        {type:'match', label:'Association', question:'Associe le verbe de goût et sa valeur.', pairs:[['hate','détester'],['like','aimer bien'],['love','adorer'],['dislike','ne pas aimer']]},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase sur les goûts.', words:['love','I','swimming','and','dancing'], answer:'I love swimming and dancing'},
+      ],
+      2: [
+        {type:'fill_bank', label:'Complète', question:'I _____ getting up early. It is horrible!', bank:['hate','love','enjoy','like'], correct:'hate', explanation:'"I hate getting up early."'},
+        {type:'fill_bank', label:'Complète', question:'She _____ reading because it is relaxing.', bank:['enjoys','enjoy','love','hates'], correct:'enjoys', explanation:'"She enjoys reading."'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une question sur les goûts.', words:['Do','you','like','swimming','?'], answer:'Do you like swimming?'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase négative sur les goûts.', words:['doesn t','She','like','cooking'], answer:'She doesn t like cooking'},
+        {type:'fill_free', label:'Complète sans aide', question:'Complète : "He ___ playing video games." (il adore)', correct:['loves'], explanation:'"He loves playing video games."'},
+      ],
+      3: [
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Est-ce qu il aime la lecture ?"', correct:['does he like reading?'], explanation:'"Does he like reading?"'},
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Elle adore danser mais elle déteste chanter."', correct:['she loves dancing but she hates singing'], explanation:'"She loves dancing but she hates singing."'},
+        {type:'fill_free', label:'Traduis', question:'Traduis : "Nous aimons bien jouer au foot mais nous n aimons pas les maths."', correct:['we like playing football but we don t like maths'], explanation:'"We like playing football but we don t like Maths."'},
+        {type:'order', label:'Remets dans l ordre', question:'Forme une phrase complexe sur les goûts.', words:['loves','She','cooking','but','she','hates','cleaning'], answer:'She loves cooking but she hates cleaning'},
+        {type:'fill_free', label:'Complète sans aide', question:'Écris 3 phrases sur tes goûts.', correct:['i love','i like','i hate'], explanation:'Ex: I love swimming. I like reading. I hate getting up early.'},
+      ]
+    },
+  },
+};
+
+var COMP_TOPICS = [
+  {id:'jack', icon:'🏫', label:'Jack à l école', color:'#c9a500'},
+  {id:'sophie', icon:'🌅', label:'La routine de Sophie', color:'#e67e22'},
+  {id:'halloween', icon:'🎃', label:'Halloween', color:'#6C5CE7'},
+  {id:'alex', icon:'⚽', label:'Le weekend d Alex', color:'#0984E3'},
+];
+
+var COMP_TEXTS = {
+  jack: {
+    short: {
+      text: "Hi! My name is Jack. I am 11 years old and I am British. I go to Greenhill Middle School in London. My favourite subject is Science because it is really interesting. I also like P.E. and Drama. I do not like Maths — it is very difficult! At school, I have a big backpack with a pencil case, a ruler, and many notebooks.",
+      questions: [
+        {q:"Quel age a Jack ?", opts:["10 ans","11 ans","12 ans","13 ans"], correct:1},
+        {q:"Quelle est la matiere preferee de Jack ?", opts:["Les Maths","Le Theatre","Les Sciences","L'EPS"], correct:2},
+        {q:"Pourquoi Jack n'aime-t-il pas les maths ?", opts:["C'est ennuyeux","C'est trop difficile","C'est trop long","Il a perdu son livre"], correct:1},
+      ]
+    },
+    long: {
+      text: "Hi! My name is Jack. I am 11 years old and I am British. I go to Greenhill Middle School in London. My favourite subject is Science because it is really interesting. I also like P.E. and Drama. I do not like Maths — it is very difficult! Every morning, I wake up at 7 o'clock, have a quick shower and eat breakfast. I usually have cereals and orange juice. Then I walk to school with my best friend Tom. At school, I have a big backpack with a pencil case, a ruler, and many notebooks. After school, I love playing football in the park or reading comics in my bedroom.",
+      questions: [
+        {en:"Where does Jack go to school?", fr:"Ou Jack va-t-il a l'ecole ?"},
+        {en:"What does Jack eat for breakfast?", fr:"Qu'est-ce que Jack mange au petit-dejeuner ?"},
+        {en:"What does Jack do after school?", fr:"Que fait Jack apres l'ecole ?"},
+      ]
+    }
+  },
+  sophie: {
+    short: {
+      text: "Sophie is 12. She lives in Manchester with her family: her mum, her dad, her older brother Tom and their dog Max. Every morning, Sophie wakes up at 7 o'clock, has a shower, gets dressed and eats breakfast. She usually has cereals and orange juice. Then she walks to school with her best friend Emma.",
+      questions: [
+        {q:"Qui est Tom ?", opts:["Le pere de Sophie","Le frere de Sophie","L'ami de Sophie","Le chien de Sophie"], correct:1},
+        {q:"Que mange Sophie au petit-dejeuner ?", opts:["Des tartines et du the","Des cereales et du jus d'orange","Des oeufs et du pain","Une banane"], correct:1},
+        {q:"A quelle heure Sophie se leve-t-elle ?", opts:["6h00","8h00","7h00","9h00"], correct:2},
+      ]
+    },
+    long: {
+      text: "Sophie is 12. She lives in Manchester with her family: her mum, her dad, her older brother Tom and their dog Max. Every morning, Sophie wakes up at 7 o'clock, has a shower, gets dressed and eats breakfast. She usually has cereals and orange juice. Then she walks to school with her best friend Emma. Sophie loves English and Art but she does not really enjoy Maths or Science. After school, she plays the guitar and sometimes goes swimming. On Saturdays, Sophie goes shopping with her mum in the city centre. She loves buying clothes, especially colourful jumpers and skirts. In the evening, she watches TV or reads a book.",
+      questions: [
+        {en:"Describe Sophie's family.", fr:"Decris la famille de Sophie."},
+        {en:"What does Sophie like and dislike at school?", fr:"Qu'est-ce que Sophie aime et n'aime pas a l'ecole ?"},
+        {en:"What does Sophie do on Saturdays?", fr:"Que fait Sophie le samedi ?"},
+      ]
+    }
+  },
+  halloween: {
+    short: {
+      text: "Halloween is on October 31st. Children dress up as monsters, witches, vampires or ghosts. They go from house to house and say trick or treat to get sweets. People decorate their homes with pumpkins and skeletons.",
+      questions: [
+        {q:"Quand a lieu Halloween ?", opts:["Le 13 octobre","Le 31 octobre","Le 1er novembre","Le 25 decembre"], correct:1},
+        {q:"Que disent les enfants a chaque maison ?", opts:["Happy Halloween","Give me sweets","Trick or treat","Boo"], correct:2},
+        {q:"Avec quoi les gens decorent-ils leur maison ?", opts:["Des sapins de Noel","Des bonhommes de neige","Des citrouilles","Des fleurs"], correct:2},
+      ]
+    },
+    long: {
+      text: "Halloween is a popular celebration in the United Kingdom and in the United States. It takes place on October 31st. Children dress up as monsters, witches, vampires or ghosts. They go from house to house and say trick or treat to get sweets. People decorate their homes with pumpkins, spiders, and skeletons. Some people carve Jack-o-lanterns — they cut a scary face into a pumpkin and put a candle inside. Halloween comes from an ancient Celtic festival called Samhain, when people believed that ghosts came back to Earth.",
+      questions: [
+        {en:"When does Halloween take place?", fr:"Quand Halloween a-t-il lieu ?"},
+        {en:"What do children say when they go from house to house?", fr:"Que disent les enfants en allant de maison en maison ?"},
+        {en:"What is a Jack-o-lantern?", fr:"Qu'est-ce qu'un Jack-o-lantern ?"},
+      ]
+    }
+  },
+  alex: {
+    short: {
+      text: "Every Saturday, Alex wakes up at 8 o'clock. He eats cereals and a banana for breakfast. At 10 o'clock, he goes to the sports centre with his dad. He swims for one hour. In the afternoon, Alex plays video games or goes to the park with friends.",
+      questions: [
+        {q:"A quelle heure Alex se leve-t-il le samedi ?", opts:["7h00","8h00","9h00","10h00"], correct:1},
+        {q:"Que fait Alex au centre sportif ?", opts:["Il joue au foot","Il danse","Il nage","Il court"], correct:2},
+        {q:"Que fait Alex l'apres-midi ?", opts:["Il dort","Il cuisine","Il joue aux jeux video","Il lit"], correct:2},
+      ]
+    },
+    long: {
+      text: "Every Saturday, Alex has a busy morning. He wakes up at 8 o'clock and has a shower. Then he eats breakfast: he usually has a banana, some cereals and a glass of milk. At 10 o'clock, he goes to the sports centre with his dad. He swims for one hour. After that, they go to the supermarket and buy food for the week. Alex always chooses the fruit and vegetables! In the afternoon, Alex plays video games or goes to the park with friends. In the evening, the family has dinner together. Alex's mum is a great cook — she makes delicious pasta and chicken.",
+      questions: [
+        {en:"What does Alex eat for breakfast on Saturday?", fr:"Que mange Alex au petit-dejeuner le samedi ?"},
+        {en:"What does Alex do after the sports centre?", fr:"Que fait Alex apres le centre sportif ?"},
+        {en:"What does Alex's mum cook for dinner?", fr:"Que prepare la maman d'Alex pour le diner ?"},
+      ]
+    }
+  }
+};
+
+var EXPR_TOPICS = [
+  {id:'gouts', icon:'❤️', label:'Ce que j aime', color:'#6BCB77'},
+  {id:'breakfast', icon:'🍳', label:'Mon petit-dejeuner', color:'#00B894'},
+  {id:'routine', icon:'⏰', label:'Ma routine', color:'#00CEC9'},
+  {id:'famille', icon:'👨‍👩‍👧', label:'Ma famille', color:'#6C5CE7'},
+  {id:'rencontre', icon:'🤝', label:'Poser des questions', color:'#FF9F43'},
+  {id:'repondre', icon:'💬', label:'Repondre a des questions', color:'#74B9FF'},
+];
+
+var EXPR_DATA = {
+  gouts: {
+    1: {prompt:'Ecris 3 phrases pour dire ce que tu aimes ou n aimes pas faire.', hints:['I love...','I like...','I don t like...','I hate...','+ V-ing'], example:'I love swimming. I like reading. I don t like doing homework!'},
+    2: {prompt:'Parle de tes gouts : ce que tu aimes, n aimes pas, et pourquoi. Ecris 4 a 5 phrases.', example:'I love playing football because it is fun. I enjoy listening to music...'},
+    3: {prompt:'Ecris un paragraphe (6-8 phrases) sur tes gouts et ceux de quelqu un dans ta famille. Compare vos gouts.', example:'I love cooking but my brother hates it. We both enjoy watching TV...'},
+  },
+  breakfast: {
+    1: {prompt:'Ecris 3 phrases pour decrire ce que tu manges le matin.', hints:['For breakfast, I eat...','I drink...','I usually have...'], example:'For breakfast, I eat cereals and a banana. I drink orange juice.'},
+    2: {prompt:'Decris ton petit-dejeuner habituel. Ecris 4-5 phrases.', example:'Every morning, I have cereals and a glass of milk...'},
+    3: {prompt:'Ecris un paragraphe sur ton alimentation. (6-8 phrases)', example:'For breakfast, I usually have cereals...'},
+  },
+  routine: {
+    1: {prompt:'Decris ta routine du matin en 3 phrases.', hints:['I wake up at...','I have a shower','I get dressed','I eat breakfast'], example:'I wake up at 7. I have a shower and get dressed. Then I eat breakfast.'},
+    2: {prompt:'Decris ta routine quotidienne complete en 5-6 phrases.', example:'Every morning I wake up at 7 o clock...'},
+    3: {prompt:'Ecris un paragraphe sur ta routine du weekend, differente de celle de la semaine. (6-8 phrases)', example:'On weekdays, I wake up at 7...'},
+  },
+  famille: {
+    1: {prompt:'Ecris 3 phrases pour presenter ta famille.', hints:['I have...','My ... is called...','He/She is ... years old'], example:'I have a mum, a dad and one brother. My brother is called Hugo.'},
+    2: {prompt:'Decris ta famille en 5 phrases.', example:'My mum is called Claire. She is 40 years old...'},
+    3: {prompt:'Redige un paragraphe de 6-8 phrases presentant ta famille.', example:'I have a small family. My mum loves cooking...'},
+  },
+  rencontre: {
+    1: {prompt:'Ecris 3 questions pour te presenter a quelqu un.', hints:['What is your name?','How old are you?','Where do you live?'], example:'What is your name? How old are you?'},
+    2: {prompt:'Ecris un court dialogue (4-5 echanges) entre deux eleves.', example:'- Hi! What is your name?\n- I am Leo. And you?'},
+    3: {prompt:'Ecris un dialogue complet (6-8 repliques) entre deux jeunes qui se rencontrent.', example:''},
+  },
+  repondre: {
+    1: {prompt:'Reponds en anglais : What is your name? How old are you? Where do you live?', hints:['My name is...','I am ... years old.','I live in...'], example:'My name is Lea. I am 11 years old.'},
+    2: {prompt:'Reponds en phrases completes a des questions sur tes loisirs et ta famille.', example:'After school, I love playing video games...'},
+    3: {prompt:'Reponds en un paragraphe de 6-8 phrases : presente-toi completement.', example:''},
+  },
+};
+// ===== SCORE PERSISTANT =====
+function loadScore() {
+  try { return parseInt(localStorage.getItem('english6e_score') || '0', 10); } catch(e) { return 0; }
+}
+function saveScore(s) {
+  try { localStorage.setItem('english6e_score', s); } catch(e) {}
+}
+
+// ===== NAV =====
+function showCat(cat) {
+  currentCat = cat;
+  currentLevel = 1;
+  currentTopic = null;
+  vocabMode = 'exercises';
+  document.querySelectorAll('.nav-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.cat === cat); });
+  renderMain();
+}
+
+function renderMain() {
+  var main = document.getElementById('appMain');
+  if (currentCat === 'vocab') renderVocab(main);
+  else if (currentCat === 'gram') renderGram(main);
+  else if (currentCat === 'comp') renderComp(main);
+  else renderExpr(main);
+}
+
+// ===== VOCAB =====
+function renderVocab(main) {
+  main.innerHTML = '<div class="cat-header"><div class="cat-header-icon">📚</div><div><h1 class="c-vocab">Vocabulaire</h1><p>Choisis un thème puis un mode</p></div></div><div class="topic-grid" id="topicGrid"></div><div id="levelZone" class="hidden"><div class="mode-toggle"><button class="mode-btn" id="modeEx" onclick="setVocabMode(\'exercises\')">✏️ Exercices</button><button class="mode-btn" id="modeFC" onclick="setVocabMode(\'flashcards\')">🃏 Flashcards</button></div><div class="level-selector" id="levelSelector"></div><div id="exerciseZone"></div></div>';
+  buildTopicGrid('topicGrid', VOCAB_TOPICS);
+  if (currentTopic) {
+    document.getElementById('levelZone').classList.remove('hidden');
+    document.getElementById(vocabMode === 'exercises' ? 'modeEx' : 'modeFC').classList.add('active');
+    buildLevelButtons('levelSelector');
+    if (vocabMode === 'flashcards') renderFlashcards();
+    else renderVocabExercises();
+  }
+}
+
+function setVocabMode(mode) { vocabMode = mode; currentLevel = 1; renderMain(); }
+
+function buildTopicGrid(id, topics) {
+  var grid = document.getElementById(id);
+  topics.forEach(function(t) {
+    var card = document.createElement('div');
+    card.className = 'topic-card' + (currentTopic === t.id ? ' selected' : '');
+    card.style.color = t.color;
+    card.style.borderColor = currentTopic === t.id ? t.color : '';
+    card.style.background = currentTopic === t.id ? t.color : '';
+    card.innerHTML = '<span class="topic-icon">' + t.icon + '</span>' + t.label;
+    card.onclick = function() { currentTopic = t.id; currentLevel = 1; renderMain(); };
+    grid.appendChild(card);
+  });
+}
+
+function buildLevelButtons(id) {
+  var container = document.getElementById(id);
+  container.innerHTML = '';
+  [1,2,3].forEach(function(l) {
+    var labels = {1:'⭐ Niveau 1', 2:'⭐⭐ Niveau 2', 3:'⭐⭐⭐ Niveau 3'};
+    var btn = document.createElement('button');
+    btn.className = 'level-pill' + (currentLevel === l ? ' active' : '');
+    btn.dataset.level = l;
+    btn.textContent = labels[l];
+    btn.onclick = function() { currentLevel = l; renderMain(); };
+    container.appendChild(btn);
+  });
+}
+
+function renderVocabExercises() {
+  var zone = document.getElementById('exerciseZone');
+  zone.innerHTML = '';
+  var topicData = EX.vocab[currentTopic] || {};
+  var pool = topicData[currentLevel] || [];
+  if (pool.length === 0) { zone.innerHTML = '<p style="color:var(--mid)">Exercices bientôt disponibles !</p>'; return; }
+  var selected = pickRandom(pool, Math.min(5, pool.length));
+  selected.forEach(function(ex, i) { renderExercise(zone, ex, i); });
+}
+
+// ===== FLASHCARDS =====
+function renderFlashcards() {
+  var zone = document.getElementById('exerciseZone');
+  zone.innerHTML = '';
+  var bank = FC[currentTopic] || [];
+  if (bank.length === 0) { zone.innerHTML = '<p style="color:var(--mid)">Flashcards bientôt disponibles !</p>'; return; }
+  fcState = { deck: shuffle(bank), current: 0, flipped: false, correct: [], wrong: [], done: false };
+  renderFCCard(zone);
+}
+
+function renderFCCard(zone) {
+  zone.innerHTML = '';
+  if (fcState.done) { renderFCResult(zone); return; }
+  var card = fcState.deck[fcState.current];
+  var total = fcState.deck.length;
+  var pct = Math.round((fcState.current / total) * 100);
+
+  var html = '<div class="flashcard-arena">';
+  html += '<div class="fc-progress-text">' + (fcState.current + 1) + ' / ' + total + ' &nbsp;|&nbsp; ✅ ' + fcState.correct.length + ' &nbsp; ❌ ' + fcState.wrong.length + '</div>';
+  html += '<div class="progress-bar" style="width:320px;max-width:90vw"><div class="progress-fill" style="width:' + pct + '%;background:var(--vocab)"></div></div>';
+  html += '<div class="fc-scene" id="fcScene"><div class="fc-inner" id="fcInner">';
+  html += '<div class="fc-face fc-front"><div class="fc-lang-badge">🇫🇷 Français</div><div class="fc-word">' + card.fr + '</div><div class="fc-hint">👆 Clique pour voir la traduction</div></div>';
+  html += '<div class="fc-face fc-back"><div class="fc-lang-badge">🇬🇧 English</div><div class="fc-word">' + card.en + '</div><div class="fc-hint">Voilà la traduction !</div></div>';
+  html += '</div></div>';
+  html += '<div class="fc-tap-hint" id="fcTapHint">👆 Clique sur la carte pour la retourner</div>';
+  html += '<div class="fc-btn-row" id="fcBtns" style="opacity:0;pointer-events:none">';
+  html += '<button class="fc-btn fc-btn-ko" onclick="fcAnswer(false)">❌ Je ne savais pas</button>';
+  html += '<button class="fc-btn fc-btn-ok" onclick="fcAnswer(true)">✅ Je savais !</button>';
+  html += '</div>';
+  html += '</div>';
+  zone.innerHTML = html;
+
+  document.getElementById('fcScene').onclick = function() {
+    fcState.flipped = !fcState.flipped;
+    document.getElementById('fcInner').classList.toggle('flipped', fcState.flipped);
+    var btns = document.getElementById('fcBtns');
+    var hint = document.getElementById('fcTapHint');
+    if (fcState.flipped) { btns.style.opacity = '1'; btns.style.pointerEvents = 'all'; hint.style.display = 'none'; }
+    else { btns.style.opacity = '0'; btns.style.pointerEvents = 'none'; hint.style.display = ''; }
+  };
+}
+
+function fcAnswer(knew) {
+  var card = fcState.deck[fcState.current];
+  if (knew) { fcState.correct.push(card); addScore(5); }
+  else { fcState.wrong.push(card); }
+  fcState.current++;
+  fcState.flipped = false;
+  if (fcState.current >= fcState.deck.length) fcState.done = true;
+  renderFCCard(document.getElementById('exerciseZone'));
+}
+
+function renderFCResult(zone) {
+  var total = fcState.deck.length;
+  var pct = Math.round((fcState.correct.length / total) * 100);
+  var emoji = pct >= 80 ? '🏆' : pct >= 50 ? '👍' : '💪';
+  var msg = pct >= 80 ? 'Excellent travail !' : pct >= 50 ? 'Bien joué, continue !' : 'Continue à t\'entraîner !';
+  var mistakesHtml = '';
+  if (fcState.wrong.length > 0) {
+    mistakesHtml = '<div class="fc-mistakes"><h4>📌 À revoir (' + fcState.wrong.length + ' mots) :</h4>';
+    fcState.wrong.forEach(function(w) { mistakesHtml += '<div class="fc-mistake-item">🇫🇷 ' + w.fr + ' → 🇬🇧 ' + w.en + '</div>'; });
+    mistakesHtml += '</div>';
+  } else {
+    mistakesHtml = '<p style="color:#2a7a30;font-weight:700;margin-bottom:16px">🎉 Tu as réussi toutes les cartes !</p>';
+  }
+  var reviewBtn = fcState.wrong.length > 0 ? '<button class="fc-btn" style="background:#FF9F43;color:white" onclick="fcReviewWrong()">📌 Revoir les erreurs</button>' : '';
+  zone.innerHTML = '<div class="flashcard-arena"><div class="fc-result"><div class="big-emoji">' + emoji + '</div><h2>' + msg + '</h2><p>Tu as réussi <strong>' + fcState.correct.length + ' / ' + total + '</strong> cartes (' + pct + '%)</p><div class="fc-score-bar"><div class="fc-score-fill" style="width:' + pct + '%"></div></div>' + mistakesHtml + '<div class="fc-btn-row" style="justify-content:center"><button class="fc-btn fc-btn-next" onclick="renderFlashcards()">🔄 Recommencer</button>' + reviewBtn + '</div></div></div>';
+}
+
+function fcReviewWrong() {
+  fcState = { deck: shuffle(fcState.wrong), current: 0, flipped: false, correct: [], wrong: [], done: false };
+  renderFCCard(document.getElementById('exerciseZone'));
+}
+
+// ===== GRAM =====
+var gramMode = 'lesson'; // 'lesson' | 'exercises'
+
+function renderGram(main) {
+  main.innerHTML = '<div class="cat-header"><div class="cat-header-icon">📝</div><div><h1 class="c-gram">Grammaire</h1><p>Choisis un point de grammaire</p></div></div><div class="topic-grid" id="topicGrid"></div><div id="levelZone" class="hidden"><div class="gram-mode-toggle"><button class="gram-mode-btn" id="gramLecon" onclick="setGramMode(\'lesson\')">📖 Leçon</button><button class="gram-mode-btn" id="gramEx" onclick="setGramMode(\'exercises\')">✏️ Exercices</button></div><div class="level-selector" id="levelSelector"></div><div id="exerciseZone"></div></div>';
+  buildTopicGrid('topicGrid', GRAM_TOPICS);
+  if (currentTopic) {
+    document.getElementById('levelZone').classList.remove('hidden');
+    var leconBtn = document.getElementById('gramLecon');
+    var exBtn = document.getElementById('gramEx');
+    if (gramMode === 'lesson') { leconBtn.classList.add('active'); }
+    else { exBtn.classList.add('active'); buildLevelButtons('levelSelector'); }
+    if (gramMode === 'lesson') renderGramLesson();
+    else renderGramExercises();
+  }
+}
+
+function setGramMode(mode) { gramMode = mode; renderMain(); }
+
+function renderGramLesson() {
+  var zone = document.getElementById('exerciseZone');
+  zone.innerHTML = '';
+  var lesson = LESSONS[currentTopic];
+  if (!lesson) { zone.innerHTML = '<p style="color:var(--mid)">Leçon bientôt disponible !</p>'; return; }
+  var card = document.createElement('div');
+  card.className = 'lesson-card';
+  var html = '<div class="lesson-title">' + lesson.title + '</div>';
+  lesson.sections.forEach(function(sec) {
+    html += '<div class="lesson-section">';
+    html += '<div class="lesson-heading">▶ ' + sec.heading + '</div>';
+    if (sec.content) html += '<div class="lesson-content">' + sec.content + '</div>';
+    if (sec.highlight) html += '<div class="lesson-highlight">' + sec.highlight + '</div>';
+    if (sec.table) {
+      html += '<table class="lesson-table"><thead><tr>';
+      sec.table.headers.forEach(function(h){ html += '<th>' + h + '</th>'; });
+      html += '</tr></thead><tbody>';
+      sec.table.rows.forEach(function(row){
+        html += '<tr>';
+        row.forEach(function(cell){ html += '<td>' + cell + '</td>'; });
+        html += '</tr>';
+      });
+      html += '</tbody></table>';
+    }
+    if (sec.examples && sec.examples.length) {
+      html += '<div class="lesson-examples">';
+      sec.examples.forEach(function(ex){ html += '<div class="lesson-ex">' + ex + '</div>'; });
+      html += '</div>';
+    }
+    html += '</div>';
+  });
+  card.innerHTML = html;
+  // Button to go to exercises
+  var btn = document.createElement('button');
+  btn.className = 'btn btn-primary';
+  btn.style.marginTop = '10px';
+  btn.innerHTML = "✏️ S'entraîner avec des exercices";
+  btn.onclick = function() { setGramMode('exercises'); };
+  card.appendChild(btn);
+  zone.appendChild(card);
+}
+
+function renderGramExercises() {
+  var zone = document.getElementById('exerciseZone');
+  zone.innerHTML = '';
+  buildLevelButtons('levelSelector');
+  var topicData = EX.gram[currentTopic] || {};
+  var pool = topicData[currentLevel] || [];
+  if (pool.length === 0) { zone.innerHTML = '<p style="color:var(--mid)">Exercices bientôt disponibles !</p>'; return; }
+  var selected = pickRandom(pool, Math.min(5, pool.length));
+  selected.forEach(function(ex, i) { renderExercise(zone, ex, i); });
+}
+
+// ===== COMPRENDRE =====
+function renderComp(main) {
+  main.innerHTML = '<div class="cat-header"><div class="cat-header-icon">📖</div><div><h1 class="c-comp">Comprendre</h1><p>Lis un texte et réponds aux questions</p></div></div><div class="topic-grid" id="topicGrid"></div><div id="levelZone" class="hidden"><div class="level-selector" id="levelSelector"></div><div id="exerciseZone"></div></div>';
+  buildTopicGrid('topicGrid', COMP_TOPICS);
+  if (currentTopic) {
+    document.getElementById('levelZone').classList.remove('hidden');
+    buildLevelButtons('levelSelector');
+    renderCompExercise();
+  }
+}
+
+function renderCompExercise() {
+  var zone = document.getElementById('exerciseZone');
+  zone.innerHTML = '';
+  var data = COMP_TEXTS[currentTopic];
+  if (!data) return;
+  var card = document.createElement('div');
+  card.className = 'exercise-card';
+  var labelClass = 'bg-comp';
+
+  if (currentLevel <= 2) {
+    var d = data.short;
+    card.innerHTML = '<span class="ex-label ' + labelClass + '">Lis et reponds</span>'
+      + '<div style="font-size:.82rem;font-weight:700;color:var(--mid);margin-bottom:10px">Lis le texte en anglais et reponds aux questions en francais.</div>'
+      + '<div class="ex-context">' + d.text + '</div>';
+    var totalRight = 0;
+    d.questions.forEach(function(q, qi) {
+      var qDiv = document.createElement('div');
+      qDiv.style.marginBottom = '18px';
+      qDiv.innerHTML = '<div style="font-weight:700;margin-bottom:10px">' + (qi+1) + '. ' + q.q + '</div>';
+      var opts = document.createElement('div');
+      opts.className = 'mcq-options';
+      q.opts.forEach(function(opt, oi) {
+        var btn = document.createElement('button');
+        btn.className = 'mcq-btn';
+        btn.innerHTML = '<span class="mcq-letter">' + ['A','B','C','D'][oi] + '</span>' + opt;
+        btn.onclick = function() {
+          if (btn.disabled) return;
+          opts.querySelectorAll('.mcq-btn').forEach(function(b){ b.disabled = true; });
+          if (oi === q.correct) { btn.classList.add('correct'); addScore(10); }
+          else { btn.classList.add('wrong'); opts.querySelectorAll('.mcq-btn')[q.correct].classList.add('correct'); }
+        };
+        opts.appendChild(btn);
+      });
+      qDiv.appendChild(opts);
+      card.appendChild(qDiv);
+    });
+
+  } else {
+    var d = data.long;
+    card.innerHTML = '<span class="ex-label ' + labelClass + '">Read and answer</span>'
+      + '<div style="font-size:.82rem;font-weight:700;color:var(--mid);margin-bottom:10px">Read the text carefully and answer in English. Click on a question to see its French translation.</div>'
+      + '<div class="ex-context">' + d.text + '</div>';
+
+    d.questions.forEach(function(q, qi) {
+      var qDiv = document.createElement('div');
+      qDiv.style.marginBottom = '16px';
+      var uid = 'trad_' + qi;
+      qDiv.innerHTML = '<div style="font-weight:700;margin-bottom:4px">' + (qi+1) + '. ' + q.en + '</div>'
+        + '<button style="font-size:.82rem;color:#0984E3;cursor:pointer;background:none;border:none;padding:0;margin-bottom:6px;font-weight:700" onclick="toggleTrad(this)">&#128161; Voir la traduction en français</button>'
+        + '<div class="trad-box" style="display:none;font-size:.82rem;background:var(--comp-light);padding:6px 12px;border-radius:8px;margin-bottom:8px;font-weight:600">' + q.fr + '</div>';
+      var ta = document.createElement('textarea');
+      ta.className = 'long-text-area';
+      ta.style.minHeight = '70px';
+      ta.placeholder = 'Write your answer in English...';
+      ta.id = 'comp_' + qi;
+      qDiv.appendChild(ta);
+      card.appendChild(qDiv);
+    });
+
+    var tipBox = document.createElement('div');
+    tipBox.className = 'feedback info';
+    tipBox.innerHTML = '<span style="font-size:1.2rem">💡</span><span>Montre tes réponses à ton professeur pour une correction personnalisée !</span>';
+    card.appendChild(tipBox);
+  }
+  zone.appendChild(card);
+}
+
+// ===== S'EXPRIMER =====
+function renderExpr(main) {
+  main.innerHTML = '<div class="cat-header"><div class="cat-header-icon">💬</div><div><h1 class="c-expr">S\'exprimer</h1><p>Écris des phrases et fais-les corriger par l\'IA</p></div></div><div class="topic-grid" id="topicGrid"></div><div id="levelZone" class="hidden"><div class="level-selector" id="levelSelector"></div><div id="exerciseZone"></div></div>';
+  buildTopicGrid('topicGrid', EXPR_TOPICS);
+  if (currentTopic) {
+    document.getElementById('levelZone').classList.remove('hidden');
+    buildLevelButtons('levelSelector');
+    renderExprExercise();
+  }
+}
+
+function renderExprExercise() {
+  var zone = document.getElementById('exerciseZone');
+  zone.innerHTML = '';
+  var data = EXPR_DATA[currentTopic];
+  if (!data || !data[currentLevel]) return;
+  var ex = data[currentLevel];
+  var card = document.createElement('div');
+  card.className = 'exercise-card';
+  card.innerHTML = '<span class="ex-label bg-expr">✍️ Production écrite</span><div class="ex-question">' + ex.prompt + '</div>';
+
+  if (ex.hints && ex.hints.length > 0) {
+    var bank = document.createElement('div');
+    bank.className = 'word-bank';
+    bank.innerHTML = '<span style="font-size:.8rem;font-weight:800;color:var(--mid);margin-right:6px">💡 AIDE :</span>';
+    ex.hints.forEach(function(h) {
+      var sp = document.createElement('span');
+      sp.className = 'bank-word';
+      sp.style.cursor = 'default';
+      sp.textContent = h;
+      bank.appendChild(sp);
+    });
+    card.appendChild(bank);
+  }
+
+  if (ex.example) {
+    var eg = document.createElement('div');
+    eg.className = 'ex-context';
+    eg.innerHTML = '<strong>Exemple :</strong> ' + ex.example;
+    card.appendChild(eg);
+  }
+
+  var ta = document.createElement('textarea');
+  ta.className = 'long-text-area';
+  ta.placeholder = 'Écris tes phrases ici...';
+  ta.id = 'exprTA';
+  card.appendChild(ta);
+
+  var aiBtn = document.createElement('button');
+  aiBtn.className = 'btn btn-primary';
+  aiBtn.innerHTML = '🤖 Faire corriger par l\'IA';
+  aiBtn.onclick = function() {
+    var val = document.getElementById('exprTA').value || '';
+    if (!val.trim()) { showFeedback(card, 'info', 'Écris d\'abord quelques phrases !'); return; }
+    callAI(card, aiBtn, 'Tu es un professeur d\'anglais bienveillant pour des élèves de 6e (A1/A2). Consigne: "' + ex.prompt + '". Production de l\'élève: "' + val + '". Réponds en français. Complimente ce qui est bien. Identifie 2-3 erreurs maximum et explique-les. Propose une version corrigée. Utilise des emojis.', 20);
+  };
+  card.appendChild(aiBtn);
+  zone.appendChild(card);
+}
+
+// ===== EXERCISE RENDERER =====
+function renderExercise(container, ex, idx) {
+  var card = document.createElement('div');
+  card.className = 'exercise-card';
+  var catBg = {vocab:'bg-vocab', gram:'bg-gram', comp:'bg-comp', expr:'bg-expr'}[currentCat] || 'bg-vocab';
+  card.innerHTML = '<span class="ex-label ' + catBg + '">' + ex.label + '</span>';
+
+  if (ex.type === 'mcq') renderMCQ(card, ex);
+  else if (ex.type === 'match') renderMatch(card, ex);
+  else if (ex.type === 'order') renderOrder(card, ex);
+  else if (ex.type === 'fill_bank') renderFillBank(card, ex);
+  else if (ex.type === 'fill_free') renderFillFree(card, ex);
+
+  container.appendChild(card);
+}
+
+function renderMCQ(card, ex) {
+  card.innerHTML += '<div class="ex-question">' + ex.question + '</div>';
+  var opts = document.createElement('div');
+  opts.className = 'mcq-options';
+  ex.options.forEach(function(opt, i) {
+    var btn = document.createElement('button');
+    btn.className = 'mcq-btn';
+    btn.innerHTML = '<span class="mcq-letter">' + ['A','B','C','D'][i] + '</span>' + opt;
+    btn.onclick = function() {
+      if (btn.disabled) return;
+      opts.querySelectorAll('.mcq-btn').forEach(function(b){ b.disabled = true; });
+      if (i === ex.correct) { btn.classList.add('correct'); addScore(10); showFeedback(card, 'success', '✅ Bravo ! ' + (ex.explanation||'')); }
+      else { btn.classList.add('wrong'); opts.querySelectorAll('.mcq-btn')[ex.correct].classList.add('correct'); showFeedback(card, 'error', '❌ Pas tout à fait. ' + (ex.explanation||'')); }
+    };
+    opts.appendChild(btn);
+  });
+  card.appendChild(opts);
+}
+
+function renderMatch(card, ex) {
+  card.innerHTML += '<div class="ex-question">' + ex.question + '</div>';
+  var cont = document.createElement('div');
+  cont.className = 'match-container';
+  var leftCol = document.createElement('div'); leftCol.className = 'match-col';
+  var rightCol = document.createElement('div'); rightCol.className = 'match-col';
+  var shuffledRight = shuffle(ex.pairs.map(function(p){ return p[1]; }));
+  var leftSel = null, rightSel = null, correctCount = 0;
+
+  ex.pairs.forEach(function(pair) {
+    var li = document.createElement('div'); li.className = 'match-item'; li.textContent = pair[0];
+    li.onclick = function() {
+      if (li.classList.contains('matched')) return;
+      leftCol.querySelectorAll('.match-item').forEach(function(el){ el.classList.remove('selected'); });
+      li.classList.add('selected'); leftSel = {el:li, right:pair[1]};
+      tryMatch();
+    };
+    leftCol.appendChild(li);
+  });
+
+  shuffledRight.forEach(function(val) {
+    var ri = document.createElement('div'); ri.className = 'match-item'; ri.textContent = val;
+    ri.onclick = function() {
+      if (ri.classList.contains('matched')) return;
+      rightCol.querySelectorAll('.match-item').forEach(function(el){ el.classList.remove('selected'); });
+      ri.classList.add('selected'); rightSel = {el:ri, value:val};
+      tryMatch();
+    };
+    rightCol.appendChild(ri);
+  });
+
+  function tryMatch() {
+    if (!leftSel || !rightSel) return;
+    if (leftSel.right === rightSel.value) {
+      leftSel.el.classList.remove('selected'); leftSel.el.classList.add('matched');
+      rightSel.el.classList.remove('selected'); rightSel.el.classList.add('matched');
+      correctCount++; addScore(5);
+      if (correctCount === ex.pairs.length) showFeedback(card, 'success', '✅ Parfait ! Toutes les paires sont bonnes !');
+    } else {
+      leftSel.el.classList.add('wrong-match'); rightSel.el.classList.add('wrong-match');
+      setTimeout(function(){ leftSel.el.classList.remove('wrong-match','selected'); rightSel.el.classList.remove('wrong-match','selected'); }, 700);
+    }
+    leftSel = null; rightSel = null;
+  }
+
+  cont.appendChild(leftCol); cont.appendChild(rightCol);
+  card.appendChild(cont);
+}
+
+function renderOrder(card, ex) {
+  card.innerHTML += '<div class="ex-question">' + ex.question + '</div>';
+  var slots = document.createElement('div'); slots.className = 'answer-slots'; slots.id = 'slots_' + Date.now();
+  var wordArea = document.createElement('div'); wordArea.className = 'order-container';
+  var placed = [];
+
+  var shuffled = shuffle(ex.words);
+  var chips = {};
+  shuffled.forEach(function(w, i) {
+    var chip = document.createElement('div'); chip.className = 'word-chip'; chip.textContent = w;
+    var uid = w + '_' + i;
+    chip.onclick = function() {
+      if (chip.classList.contains('placed')) return;
+      chip.classList.add('placed');
+      var sc = document.createElement('div'); sc.className = 'slot-chip'; sc.textContent = w;
+      sc.onclick = function() { sc.remove(); chip.classList.remove('placed'); };
+      slots.appendChild(sc);
+    };
+    wordArea.appendChild(chip);
+  });
+
+  card.appendChild(slots);
+  card.appendChild(wordArea);
+
+  var checkBtn = document.createElement('button'); checkBtn.className = 'btn btn-primary'; checkBtn.textContent = 'Vérifier ✓';
+  checkBtn.onclick = function() {
+    var userAns = Array.from(slots.querySelectorAll('.slot-chip')).map(function(c){ return c.textContent; }).join(' ').toLowerCase().replace(/[?.!,]/g,'').trim();
+    var expected = ex.answer.toLowerCase().replace(/[?.!,]/g,'').trim();
+    if (userAns === expected) { addScore(15); showFeedback(card, 'success', '✅ Excellent ! "' + ex.answer + '"'); }
+    else { showFeedback(card, 'error', '❌ Pas tout à fait. Réponse : <em>' + ex.answer + '</em>'); }
+  };
+  card.appendChild(checkBtn);
+}
+
+function renderFillBank(card, ex) {
+  card.innerHTML += '<div class="ex-question">' + ex.question + '</div>';
+  var bank = document.createElement('div'); bank.className = 'word-bank';
+  var chosen = null;
+
+  ex.bank.forEach(function(w) {
+    var btn = document.createElement('button'); btn.className = 'bank-word'; btn.textContent = w;
+    btn.onclick = function() {
+      bank.querySelectorAll('.bank-word').forEach(function(b){ b.classList.remove('chosen'); });
+      btn.classList.add('chosen'); chosen = w;
+    };
+    bank.appendChild(btn);
+  });
+  card.appendChild(bank);
+
+  var checkBtn = document.createElement('button'); checkBtn.className = 'btn btn-primary'; checkBtn.textContent = 'Vérifier ✓';
+  checkBtn.onclick = function() {
+    if (!chosen) { showFeedback(card, 'info', 'Clique d\'abord sur un mot !'); return; }
+    if (chosen.toLowerCase() === ex.correct.toLowerCase()) { addScore(10); showFeedback(card, 'success', '✅ Bravo ! ' + (ex.explanation||'')); }
+    else { showFeedback(card, 'error', '❌ La bonne réponse est <strong>' + ex.correct + '</strong>. ' + (ex.explanation||'')); }
+  };
+  card.appendChild(checkBtn);
+}
+
+function renderFillFree(card, ex) {
+  card.innerHTML += '<div class="ex-question">' + ex.question + '</div>';
+  var inp = document.createElement('input'); inp.className = 'text-input-area'; inp.placeholder = 'Tape ta réponse...';
+  card.appendChild(inp);
+  var checkBtn = document.createElement('button'); checkBtn.className = 'btn btn-primary'; checkBtn.textContent = 'Vérifier ✓';
+  checkBtn.onclick = function() {
+    var val = inp.value.trim().toLowerCase().replace(/[?.!,]/g,'');
+    var ok = ex.correct.some(function(c){ return val === c.toLowerCase().replace(/[?.!,]/g,'') || val.includes(c.toLowerCase().replace(/[?.!,]/g,'')); });
+    if (ok) { inp.classList.add('correct'); addScore(15); showFeedback(card, 'success', '✅ Parfait ! ' + (ex.explanation||'')); }
+    else { inp.classList.add('wrong'); showFeedback(card, 'error', '❌ ' + (ex.explanation||'') + ' Réponse : <strong>' + ex.correct[0] + '</strong>'); }
+  };
+  card.appendChild(checkBtn);
+}
+
+// ===== FEEDBACK =====
+function showFeedback(card, type, msg) {
+  card.querySelectorAll('.feedback').forEach(function(el){ el.remove(); });
+  var fb = document.createElement('div'); fb.className = 'feedback ' + type;
+  fb.innerHTML = '<span style="font-size:1.2rem;flex-shrink:0">' + (type==='success'?'🎉':type==='error'?'💡':'ℹ️') + '</span><span>' + msg + '</span>';
+  card.appendChild(fb);
+}
+
+
+
+
+function toggleTrad(btn) {
+  var box = btn.nextElementSibling;
+  box.style.display = box.style.display === 'none' ? 'block' : 'none';
+}
+
+// ===== INIT =====
+totalScore = loadScore();
+document.getElementById('totalScore').textContent = totalScore;
+renderMain();
+</script></body></html>
